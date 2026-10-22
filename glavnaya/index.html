@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008e29">
+  <meta name="description" content="Поставки продукции и реклама в аптечной сети СКФО. Московские аптеки: 5 регионов, собственная логистика и персональный менеджер.">
+  <title>Партнёрство с сетью «Московские аптеки»</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/roboto-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/roboto-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/golos-text-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="spacing.css">
+  <link rel="stylesheet" href="polish.css">
+  <style>
+    @font-face {
+      font-family: 'Golos Text';
+      src: url('assets/golos-text-variable.ttf') format('truetype');
+      font-style: normal;
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    /* Visual identity for the partnership page: a precise pharmacy grid,
+       warm paper surfaces and the green/red pairing from the existing crest. */
+    :root {
+      --ink: #15342b;
+      --muted: #536b60;
+      --green: #008e29;
+      --line: #dbe4d9;
+      --soft: #f6f8f2;
+      --brand-deep: #103d2b;
+      --brand-paper: #f5f6ef;
+      --brand-red: #bf3842;
+    }
+    body { background: #fff; color: var(--ink); }
+    h1, h2, h3 { font-family: 'Golos Text', Roboto, sans-serif; font-weight: 600; text-wrap: balance; }
+    .header { background: #fff; border-bottom: 1rem solid #dce7d9; }
+    .main-nav a { font-weight: 700; letter-spacing: .01em; }
+    .header-phone { color: var(--brand-deep); }
+    .header .find-pharmacy { border-color: var(--green); }
+    .button { border-radius: 2rem; font-weight: 700; background: var(--green); }
+    .button-outline { background: #fff; color: #08752e; }
+    .icon { stroke-width: 1.8; }
+    .button .icon { stroke-width: 2; }
+    .attachment .icon { stroke-width: 1.8; }
+    .cooperation-note > .icon { color: var(--brand-deep); }
+    .hero-eyebrow .section-icon, .section-label .section-icon { width: 21rem; height: 21rem; stroke-width: 1.8; }
+    .header-phone .icon { width: 14rem; height: 14rem; }
+    .faq-toggle { display: grid; place-items: center; width: 22rem; height: 22rem; flex: 0 0 auto; transition: transform 280ms var(--motion-ease); }
+    .faq-toggle .icon { width: 18rem; height: 18rem; }
+    .remove-file .icon { width: 15rem; height: 15rem; }
+
+    .hero {
+      min-height: 420rem;
+      background: var(--brand-paper);
+      border-bottom: 1rem solid #dce6d9;
+    }
+    .hero::before { display: none; }
+    .hero-picture {
+      top: 30rem;
+      bottom: 30rem;
+      right: max(24rem, calc((100% - 720rem) / 2));
+      width: 327rem;
+      background-position: 55% center;
+      border-radius: 2rem 2rem 38rem 2rem;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .hero-inner { padding-top: 39rem; padding-bottom: 33rem; }
+    .hero-eyebrow, .section-label {
+      display: flex;
+      align-items: center;
+      gap: 9rem;
+      color: var(--brand-deep);
+      font-size: 11rem;
+      line-height: 18rem;
+      font-weight: 500;
+      letter-spacing: .015em;
+      text-transform: none;
+    }
+    .hero-eyebrow::before, .section-label::before { display: none; }
+    .hero h1 {
+      max-width: 350rem;
+      margin-top: 15rem;
+      margin-bottom: 18rem;
+      color: var(--brand-deep);
+      font-size: 48rem;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+    .hero h1 .hero-title-main { display: block; color: var(--brand-deep); }
+    .hero h1 .hero-title-context { display: block; margin-top: 14rem; color: var(--green); font-size: 22rem; line-height: 1.3; letter-spacing: -.035em; }
+    .hero-description { max-width: 350rem; color: #425d52; font-size: 13rem; line-height: 1.55; }
+    .hero-directions {
+      width: 350rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 24rem;
+      gap: 0;
+      border-top: 1rem solid #c9d8ca;
+      border-bottom: 1rem solid #c9d8ca;
+    }
+    .hero-direction { padding: 14rem 12rem 15rem 0; }
+    .hero-direction + .hero-direction { border-left: 1rem solid #c9d8ca; padding-left: 15rem; padding-right: 0; }
+    .hero-direction h2 { color: var(--brand-deep); font-size: 15rem; line-height: 1.2; letter-spacing: -.035em; }
+    .hero-direction p { color: #5b7067; }
+    .hero-direction .button, .hero-direction + .hero-direction .button { width: 100%; min-height: 34rem; margin-top: 13rem; }
+    .hero-note { margin-top: 13rem; color: #597368; }
+
+    .benefits { background: var(--brand-deep); border: 0; padding-block: 25rem; }
+    .benefits-inner > div, .benefits-inner > div + div { border-color: #ffffff36; }
+    .benefits h2 { color: #fff; font-size: 16rem; letter-spacing: -.025em; }
+    .benefits p, .benefits-inner > div:last-child p { color: #d4e6d6; }
+    .benefits-inner > div:first-child h2 { font-size: 22rem; line-height: 24rem; }
+
+    .suppliers, .advertising, .pharmacies, .cooperation { border-color: #e0e8dd; }
+    .suppliers { background: #fff; padding-block: 43rem; }
+    .suppliers-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34rem; }
+    .products-image { min-height: 290rem; border-radius: 2rem 2rem 38rem 2rem; clip-path: none; }
+    .suppliers-content { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .suppliers h2, .advertising h2, .pharmacies h2, .cooperation h2, .faq h2 {
+      color: var(--brand-deep);
+      font-size: 28rem;
+      line-height: 1.2;
+      letter-spacing: -.035em;
+    }
+    .suppliers h2 { margin-top: 11rem; margin-bottom: 15rem; }
+    .suppliers-lead, .advertising-note { color: #536d61; }
+    .product-categories { margin-top: 14rem; }
+    .product-categories li { border-color: #d6e2d5; font-weight: 700; }
+    .product-categories li:nth-child(even) { border-color: #d6e2d5; }
+    .suppliers-note { margin-top: 17rem; }
+    .suppliers .button { margin-top: 15rem; }
+
+    .advertising { background: var(--brand-paper); padding-block: 45rem; }
+    .advertising-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34rem; }
+    .advertising-content { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .advertising h2 { margin-top: 10rem; }
+    .ad-tabs { margin-top: 22rem; border-top: 1rem solid #cbdbce; }
+    .ad-tab { border-color: #cbdbce; min-height: 66rem; padding: 12rem; grid-template-columns: 28rem 1fr 14rem; }
+    .ad-tab.active { background: var(--brand-deep); border-bottom-color: var(--brand-deep); }
+    .ad-tab.active::before { display: none; }
+    .ad-tab.active strong, .ad-tab.active > .icon { color: #fff; }
+    .ad-tab.active .ad-number { color: #9ed3a7; }
+    .ad-tab.active small { color: #d6e6da; }
+    .ad-tab strong { color: var(--brand-deep); font-family: 'Golos Text', sans-serif; font-weight: 500; font-size: 14rem; }
+    .ad-tab small { color: #62776b; }
+    .ad-number { color: var(--green); font-size: 12rem; }
+    .ad-preview { min-height: 410rem; border-radius: 2rem 2rem 38rem 2rem; clip-path: none; }
+    .ad-preview::after {
+      content: '01 / ЛАЙТБОКС';
+      position: absolute;
+      z-index: 2;
+      top: 12rem;
+      right: 12rem;
+      padding: 8rem 11rem;
+      background: var(--brand-deep);
+      color: #fff;
+      font-size: 10rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      pointer-events: none;
+    }
+    .ad-preview[data-format=poster]::after { content: '02 / ПЛАКАТ'; }
+    .ad-preview[data-format=rollup]::after { content: '03 / РОЛЛАП'; }
+    .ad-preview[data-format=display]::after { content: '04 / МАКЕТ'; }
+
+    .pharmacies { background: #fff; padding-block: 43rem; }
+    .pharmacies h2 { margin-top: 10rem; margin-bottom: 19rem; }
+    .map-toolbar { padding: 12rem; background: var(--brand-paper); border: 1rem solid #e4eade; }
+    .map-toolbar > p { color: #4a6657; font-weight: 500; }
+    .region-select select, .map-search input, .view-switch { border-radius: 2rem; }
+    .map-view, .list-view { border-radius: 2rem; margin-top: 18rem; }
+    .map-bottom { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34rem; margin-top: 18rem; }
+    .pharmacy-card { border-radius: 2rem; border-color: #c8dcc9; border-left: 4rem solid var(--green); }
+    .pharmacy-card h3 { color: var(--brand-deep); font-size: 18rem; }
+    .region-counts { padding: 13rem 16rem; margin-top: 0; background: var(--brand-paper); border-radius: 2rem; }
+    .region-counts p { display: flex; align-items: baseline; justify-content: space-between; gap: 8rem; line-height: 1.4; padding-block: 7rem; }
+    .region-counts > div { min-width: 0; }
+    .region-counts p span { min-width: 0; white-space: normal; }
+    .region-counts p + p { border-top: 1rem solid #dce5d8; }
+    .region-counts b { flex-shrink: 0; color: var(--brand-deep); font-family: 'Golos Text', sans-serif; font-size: 20rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .cooperation { background: var(--brand-paper); padding-block: 44rem; }
+    .cooperation h2 { margin-top: 10rem; margin-bottom: 23rem; }
+    .steps { border-top: 1rem solid #bfd4c2; }
+    .steps li, .steps li + li { padding-top: 18rem; border-color: #d6e3d6; }
+    .steps li > span { color: var(--green); font-size: 22rem; font-weight: 700; letter-spacing: -.05em; }
+    .steps h3 { color: var(--brand-deep); font-size: 15rem; }
+    .cooperation-note { background: #e5ece3; border: 0; border-left: 3rem solid var(--green); border-radius: 0; }
+    .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 34rem; margin-top: 39rem; padding-top: 25rem; border-top: 1rem solid #c8d8c9; }
+    .faq h2 { grid-column: 1; grid-row: 1 / span 4; font-size: 26rem; margin: 0; align-self: start; max-width: 230rem; }
+    .faq details { grid-column: 2; margin: 0; border: 0; border-bottom: 1rem solid #c8d8c9; border-radius: 0; background: transparent; }
+    .faq summary { padding: 14rem 0; gap: 12rem; }
+    .faq summary strong { font-size: 12rem; line-height: 1.5; font-weight: 500; }
+    .faq summary small { line-height: 1.55; }
+    .faq details > p { padding: 0 22rem 17rem 0; }
+    .faq details[open] { box-shadow: none; border-color: var(--green); }
+    .faq summary strong { color: var(--brand-deep); }
+
+    .contact, .contact:has(.form-status:not([hidden])), .contact:has(textarea:focus) {
+      background: var(--brand-deep);
+      padding-block: 48rem;
+    }
+    .contact-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34rem; }
+    .contact-content { color: #fff; }
+    .contact-content .section-label { color: #bce3bd; }
+    .contact-content h2 { color: #fff; font-size: 33rem; line-height: 1.2; letter-spacing: -.035em; margin-top: 12rem; }
+    .contact-content h2 span { color: #8cda95; }
+    .contact-description, .contact-note { color: #cfdfd0; }
+    .contact-links a { color: #fff; }
+    .contact-note .icon, .contact-links .icon { color: #8cda95; }
+    .proposal-form { border-radius: 2rem; padding: 20rem; background: #fff; }
+    .form-tabs { margin-bottom: 17rem; height: 33rem; }
+    .form-tabs button { font-size: 12rem; }
+    .proposal-form label:not(.attachment):not(.consent) { font-size: 11rem; line-height: 1.5; color: #3e5a4b; }
+    .proposal-form input:not([type=checkbox]):not([type=file]), .proposal-form textarea { height: 35rem; padding: 8rem; border-radius: 2rem; border-color: #ccd8cc; font-size: 11rem; }
+    .proposal-form textarea { height: 64rem; min-height: 64rem; }
+    .footer { background: #fff; border-top: 4rem solid var(--green); }
+    .button:hover { box-shadow: none; }
+    .hero-direction .button { font-size: 10rem; }
+    .product-categories li { padding-block: 10rem; font-weight: 500; }
+    .section-label { margin-bottom: 7rem; }
+    @media (hover: hover) and (pointer: fine) {
+      .button:not(:disabled):hover { background-color: #08772d; border-color: #08772d; color: #fff; }
+      .button-outline:not(:disabled):hover { background-color: #eaf3ec; border-color: #08772d; color: #075f27; }
+      .ad-tab.active:hover { background: #185039; }
+      .faq summary:hover { background: transparent; }
+      .faq summary:hover strong { color: var(--green); }
+    }
+
+    @media (max-width: 767px) {
+      .hero { min-height: 0; }
+      .hero::before { display: none; }
+      .hero-inner { padding-top: 30px; padding-bottom: 253px; }
+      .hero-picture {
+        top: auto; bottom: 16px; left: 18px; right: 18px;
+        width: calc(100% - 36px); height: 217px; opacity: 1;
+        background-position: center 45%;
+      }
+      .hero h1 { max-width: none; margin-top: 18px; margin-bottom: 18px; font-size: clamp(42px, 8.8vw, 58px); line-height: 1.04; }
+      .hero h1 .hero-title-context { margin-top: 12px; font-size: clamp(19px, 4.6vw, 24px); line-height: 1.4; }
+      .hero-description { font-size: 14px; line-height: 1.5; }
+      .hero-directions { width: 100%; margin-top: 23px; }
+      .hero-direction { padding: 13px 10px 15px 0; }
+      .hero-direction + .hero-direction { padding: 13px 0 15px 11px; }
+      .hero-direction h2 { font-size: 14px; }
+      .hero-direction .button, .hero-direction + .hero-direction .button { min-height: 43px; }
+      .hero-eyebrow, .section-label { font-size: 11px; line-height: 17px; gap: 8px; }
+      .hero-eyebrow .section-icon, .section-label .section-icon { width: 22px; height: 22px; }
+      .header-phone .icon { width: 17px; height: 17px; }
+      .benefits { padding-block: 30px; }
+      .benefits-inner > div, .benefits-inner > div + div, .benefits-inner > div:last-child { border-color: #87b895; }
+      .benefits h2 { font-size: 17px; }
+      .benefits-inner > div:first-child h2 { font-size: 22px; }
+      .suppliers, .advertising, .pharmacies, .cooperation { padding-block: 42px; }
+      .suppliers-inner, .advertising-inner, .contact-inner, .map-bottom { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+      .products-image { min-height: 0; }
+      .suppliers h2, .advertising h2, .pharmacies h2, .cooperation h2 { font-size: clamp(26px, 6.6vw, 33px); line-height: 1.2; }
+      .suppliers h2 { margin-top: 10px; margin-bottom: 15px; }
+      .advertising h2 { margin-top: 11px; }
+      .ad-preview { min-height: 0; }
+      .ad-preview::after { top: 12px; right: 12px; padding: 8px 10px; font-size: 9px; }
+      .map-toolbar { padding: 14px; }
+      .map-view, .list-view { margin-top: 17px; }
+      .map-bottom { gap: 16px; }
+      .pharmacy-card { border-left-width: 4px; }
+      .pharmacy-card h3 { font-size: 19px; }
+      .region-counts { padding: 13px; }
+      .steps { border-top: 1px solid #bfd4c2; }
+      .steps li, .steps li + li { padding-top: 14px; }
+      .steps li > span { font-size: 22px; }
+      .cooperation-note { border-left-width: 3px; }
+      .faq { display: block; margin-top: 34px; padding-top: 24px; }
+      .faq h2 { font-size: 26px; max-width: none; margin-bottom: 16px; }
+      .faq summary { padding: 17px 0; }
+      .faq summary strong { font-size: 14px; }
+      .contact, .contact:has(.form-status:not([hidden])), .contact:has(textarea:focus) { padding-block: 43px; }
+      .contact-content h2 { font-size: clamp(32px, 8vw, 39px); }
+      .proposal-form { padding: 19px; }
+      .form-tabs { height: 39px; }
+      .form-tabs button { font-size: 13px; }
+      .proposal-form label:not(.attachment):not(.consent) { font-size: 13px; }
+      .proposal-form input:not([type=checkbox]):not([type=file]), .proposal-form textarea { height: 44px; padding: 10px; font-size: 14px; }
+      .proposal-form textarea { height: 85px; min-height: 85px; }
+      .hero-direction .button { font-size: 11px; }
+      .footer { border-top-width: 4px; }
+    }
+    @media (max-width: 365px) {
+      .hero-inner { padding-bottom: 224px; }
+      .hero-picture { left: 14px; right: 14px; width: calc(100% - 28px); height: 190px; }
+      .hero-direction h2 { font-size: 13px; }
+    }
+  </style>
+  <script src="assets/map-config.js" defer></script>
+  <script src="assets/pharmacies.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
+<style>.static-form-note{margin-top:12rem;font-size:11rem;line-height:1.5;color:#526455}.form-status a{color:inherit;text-decoration:underline}@media(max-width:767px){.static-form-note{font-size:12px;line-height:1.5}}</style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Original icons share a 24-unit grid, rounded strokes and optical spacing. -->
+    <symbol id="brand-shield" viewBox="0 0 24 24"><path d="M12 2.5c2.4 1.4 5.2 2.1 8 2.1v6.2c0 4.5-2.9 7.8-8 10.7-5.1-2.9-8-6.2-8-10.7V4.6c2.8 0 5.6-.7 8-2.1Z"/><path d="M12 7v8m-4-4h8"/></symbol>
+    <symbol id="supply-box" viewBox="0 0 24 24"><path d="m4 7.5 8-4 8 4v9l-8 4-8-4Z"/><path d="m4 7.5 8 4 8-4m-8 4v9M8 5.5l8 4v4"/></symbol>
+    <symbol id="ad-lightbox" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="16" rx="1.5"/><path d="M12 18.5v3m-4 0h8M9 8h6m-6 4h4"/></symbol>
+    <symbol id="agreement" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5Zm8 0v4.5h4.5"/><path d="m8.5 14 2.5 2.5 4-5"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M6.5 17.5 17 7M7 7h10v10"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.5-5.5 5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8.7 9.7a12.1 12.1 0 0 0 5.6 5.6l2-2a1.3 1.3 0 0 1 1.4-.3l2.5 1a1.3 1.3 0 0 1 .8 1.2v3a2.1 2.1 0 0 1-2.3 2.1A17.4 17.4 0 0 1 3.7 5.3 2.1 2.1 0 0 1 5.8 3h3a1.3 1.3 0 0 1 1.2.8l1 2.5a1.3 1.3 0 0 1-.3 1.4Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 7 5.6a1.6 1.6 0 0 0 2 0L20 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 11-7.5 11S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5.3 5.3"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path d="m8 13 6.4-6.4a2.1 2.1 0 0 1 3 3l-8 8a4 4 0 0 1-5.7-5.7l8-8a5.5 5.5 0 0 1 7.8 7.8L11 20"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5Zm8 0v4.5h4.5M8 12h7m-7 4h5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5v6l4 2.5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5.5v13m-6.5-6.5h13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Московские аптеки — главная"><img src="assets/logo.svg" width="149" height="43" alt="Московские аптеки"></a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="#suppliers">Поставщикам</a><a href="#advertisers">Рекламодателям</a><a href="#pharmacies">География</a>
+      </nav>
+      <a class="header-phone" href="tel:88005004624"><svg class="icon"><use href="#phone"/></svg>8 (800) 500-46-24</a>
+      <a class="button button-outline find-pharmacy" href="#pharmacies">Найти аптеку <svg class="icon"><use href="#arrow-up"/></svg></a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-picture" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow"><svg class="icon section-icon" aria-hidden="true"><use href="#brand-shield"/></svg>Партнёрство с «Московскими аптеками»</p>
+        <h1 id="hero-title"><span class="hero-title-main">Поставки<br>и реклама</span><span class="hero-title-context">в аптечной сети СКФО</span></h1>
+        <p class="hero-description">Для производителей, дистрибьюторов и рекламодателей.</p>
+        <div class="hero-directions">
+          <div class="hero-direction"><h2>Поставки продукции</h2><p>Лекарства, БАД, медизделия<br>и товары для здоровья.</p><a class="button" href="#contact" data-proposal="supply">Предложить продукцию <svg class="icon"><use href="#arrow-up"/></svg></a></div>
+          <div class="hero-direction"><h2>Реклама в аптеках</h2><p>Лайтбоксы, плакаты, роллапы<br>и объёмные макеты.</p><a class="button button-outline" href="#contact" data-proposal="advertising">Обсудить рекламу <svg class="icon"><use href="#arrow-up"/></svg></a></div>
+        </div>
+        <p class="hero-note">Рассмотрим предложение за 5 рабочих дней.</p>
+      </div>
+    </section>
+    <section class="benefits section-line" aria-label="Преимущества сотрудничества">
+      <div class="container benefits-inner">
+        <div><h2>5 регионов</h2><p>Северного Кавказа</p></div>
+        <div><h2>Свой распределительный центр</h2><p>и логистика</p></div>
+        <div><h2>Персональный менеджер</h2><p>для обсуждения сотрудничества</p></div>
+      </div>
+    </section>
+    <section id="suppliers" class="suppliers section-line" aria-labelledby="suppliers-title">
+      <div class="container suppliers-inner">
+        <img class="products-image" src="assets/products.webp" alt="Лекарства, косметика, медицинские изделия и товары для здоровья" width="338" height="207">
+        <div class="suppliers-content">
+          <p class="section-label"><svg class="icon section-icon" aria-hidden="true"><use href="#supply-box"/></svg>Поставщикам</p>
+          <h2 id="suppliers-title">Предложите продукцию<br>для аптечной сети</h2>
+          <p class="suppliers-lead">Рассматриваем предложения в категориях:</p>
+          <ul class="product-categories"><li>Лекарственные препараты</li><li>БАД и витамины</li><li>Медицинские изделия</li><li>Косметика и уход</li><li>Детские товары</li><li>Ортопедия</li></ul>
+          <p class="suppliers-note">Ассортимент, объёмы и условия поставок обсудим индивидуально.</p>
+          <a class="button" href="#contact" data-proposal="supply">Отправить предложение <svg class="icon"><use href="#arrow-up"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="advertisers" class="advertising section-line" aria-labelledby="advertising-title">
+      <div class="container advertising-inner">
+        <div class="advertising-content">
+          <p class="section-label"><svg class="icon section-icon" aria-hidden="true"><use href="#ad-lightbox"/></svg>Рекламодателям</p>
+          <h2 id="advertising-title">Покажите бренд там,<br>где выбирают</h2>
+          <div class="ad-tabs" role="tablist" aria-label="Рекламные форматы" aria-orientation="vertical">
+            <button id="ad-tab-0" class="ad-tab active" role="tab" aria-selected="true" aria-controls="ad-preview" data-format="lightbox"><span class="ad-number">01</span><span><strong>Лайтбоксы</strong><small>Подсвеченное размещение в торговом зале.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-1" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="poster"><span class="ad-number">02</span><span><strong>Плакаты</strong><small>Уголки в зоне ожидания.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-2" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="rollup"><span class="ad-number">03</span><span><strong>Роллапы</strong><small>Для промо и запуска продукта.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-3" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="display"><span class="ad-number">04</span><span><strong>Объёмные макеты</strong><small>Упаковка как визуальный акцент.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+          </div>
+          <p class="advertising-note">Подберём точки, формат и период под вашу задачу.</p>
+          <a class="button" href="#contact" data-proposal="advertising">Обсудить размещение <svg class="icon"><use href="#arrow-up"/></svg></a>
+        </div>
+        <figure id="ad-preview" class="ad-preview" role="tabpanel" aria-labelledby="ad-tab-0" data-format="lightbox" tabindex="0">
+          <img src="assets/lightbox.webp" alt="Световой лайтбокс Московских аптек в торговом зале" width="400" height="309">
+          <div class="format-stage" aria-hidden="true" hidden><div class="format-object"><img src="assets/logo.svg" alt=""><strong>Забота<br>о здоровье<br>рядом</strong><svg class="format-leaves" viewBox="0 0 180 180" fill="none"><path d="M90 180C85 120 110 65 130 10" stroke="#00892b" stroke-width="4"/><path d="M103 131C56 135 23 104 17 75c43-2 76 16 86 56Z" fill="#389b40"/><path d="M112 100c5-45 27-63 56-67 7 34-16 58-56 67Z" fill="#71b342"/><path d="M94 165C54 167 34 149 28 126c32-6 56 10 66 39Z" fill="#008b2d"/><path d="M123 69c-26-11-40-34-35-56 28 8 42 30 35 56Z" fill="#88ba4b"/><path d="M100 152c23-30 43-35 69-25-17 28-42 34-69 25Z" fill="#50a647"/></svg></div></div>
+          <div class="ad-format-detail" hidden><strong id="ad-format-name"></strong><p id="ad-format-description"></p></div>
+        </figure>
+      </div>
+    </section>
+    <section id="pharmacies" class="pharmacies section-line" aria-labelledby="pharmacies-title">
+      <div class="container">
+        <p class="section-label"><svg class="icon section-icon" aria-hidden="true"><use href="#pin"/></svg>География сети</p>
+        <h2 id="pharmacies-title">Все аптеки сети — на одной карте</h2>
+        <div class="map-toolbar">
+          <p id="pharmacy-count" aria-live="polite">25 адресов, опубликованных на сайте</p>
+          <div class="map-controls">
+            <label class="region-select"><span class="sr-only">Регион</span><select id="region"><option value="all">Все регионы</option><option value="chechnya">Чечня</option><option value="ingushetia">Ингушетия</option><option value="kbr">Кабардино-Балкария</option><option value="dagestan">Дагестан</option><option value="ossetia">Северная Осетия — Алания</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+            <label class="map-search"><svg class="icon"><use href="#search"/></svg><span class="sr-only">Поиск аптеки по городу или адресу</span><input id="pharmacy-search" type="search" placeholder="Город или адрес" autocomplete="off"></label>
+            <div class="view-switch" role="group" aria-label="Вид аптек"><button type="button" data-view="map" aria-pressed="true" class="active">Карта</button><button type="button" data-view="list" aria-pressed="false">Список</button></div>
+          </div>
+        </div>
+        <div id="map-view" class="map-view" aria-label="Интерактивная карта аптек Северного Кавказа">
+          <div id="pharmacy-map" class="pharmacy-map" tabindex="0" aria-label="Яндекс Карта аптек Московские аптеки"></div>
+          <div class="map-empty" hidden><strong>Аптеки не найдены</strong><p>Попробуйте другой город, адрес или регион.</p><button class="button" type="button" data-reset-search>Сбросить поиск</button></div>
+        </div>
+        <div id="list-view" class="list-view" aria-label="Список аптек" hidden></div>
+        <div class="map-bottom">
+          <article class="pharmacy-card" id="selected-pharmacy" aria-label="Выбранная аптека" aria-live="polite">
+            <svg class="icon card-pin"><use href="#pin"/></svg>
+            <div class="pharmacy-card-content"><h3 id="selected-city">Грозный</h3><p id="selected-address">пр-т Эсамбаева, 12/64</p><a id="selected-phone" class="pharmacy-phone" href="tel:+78005004671">8 (800) 500-46-71</a><div class="pharmacy-actions"><a id="selected-route" class="button" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~Грозный%2C%20пр-т%20Эсамбаева%2012%2F64&amp;rtt=auto">Маршрут <svg class="icon"><use href="#arrow-up"/></svg></a><a id="selected-call" class="button button-outline" href="tel:+78005004671"><svg class="icon"><use href="#phone"/></svg>Позвонить</a></div></div>
+          </article>
+          <div class="region-counts"><div><p><span>Чечня</span><b>9</b></p><p><span>Ингушетия</span><b>7</b></p><p><span>Кабардино-Балкария</span><b>6</b></p></div><div><p><span>Дагестан</span><b>2</b></p><p><span>Северная Осетия — Алания</span><b>1</b></p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="cooperation" aria-labelledby="cooperation-title">
+      <div class="container">
+        <p class="section-label"><svg class="icon section-icon" aria-hidden="true"><use href="#agreement"/></svg>Сотрудничество</p>
+        <h2 id="cooperation-title">Понятный путь к сотрудничеству</h2>
+        <ol class="steps"><li><span>01</span><div><h3>Предложение</h3><p>Расскажите о продукции<br>или рекламной задаче.</p></div></li><li><span>02</span><div><h3>Обсуждение</h3><p>Уточним географию, документы<br>и условия.</p></div></li><li><span>03</span><div><h3>Согласование</h3><p>Закрепим договорённости<br>перед началом работы.</p></div></li></ol>
+        <div class="cooperation-note"><svg class="icon"><use href="#document"/></svg><p>Для первого обращения: описание задачи, каталог или КП и контакт для связи.</p><p>Оплата, возвраты, логистика и бюджет<br>согласуются индивидуально.</p></div>
+        <div class="faq"><h2>Ответы до первого звонка</h2>
+          <details><summary><span><strong>Можно обратиться небольшой компанией?</strong><small>Да, рассмотрим предложение и обсудим подходящий формат.</small></span><span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Пришлите краткое описание компании и продукции или рекламной задачи. Обсудим подходящие аптеки, объём поставок или формат размещения с учётом ваших возможностей.</p></details>
+          <details><summary><span><strong>Какие документы потребуются?</strong><small>Перечень зависит от категории товара. Уточним его при обсуждении.</small></span><span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Для первого обращения достаточно каталога или коммерческого предложения и контакта для связи. Менеджер уточнит перечень документов для вашей категории товара и условий сотрудничества.</p></details>
+          <details><summary><span><strong>Как согласуются оплата и возвраты?</strong><small>Индивидуально, с фиксацией условий в договоре.</small></span><span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Порядок оплаты, сроки, логистику и условия возврата обсудим до начала работы. Все согласованные условия закрепим в договоре.</p></details>
+          <details><summary><span><strong>От чего зависит стоимость рекламы?</strong><small>От формата, количества аптек и периода размещения.</small></span><span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Стоимость рассчитывается под задачу: учитываются рекламный формат, выбранные аптеки, период размещения и изготовление материалов. Отправьте заявку, чтобы обсудить варианты.</p></details>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="contact-content"><p class="section-label"><svg class="icon section-icon" aria-hidden="true"><use href="#brand-shield"/></svg>Связаться с нами</p><h2 id="contact-title">Начнём<br><span>с вашего предложения.</span></h2><p class="contact-description">Свяжитесь с нами любым удобным способом<br>или оставьте заявку на сайте.</p><div class="contact-links"><a href="tel:88005004624"><svg class="icon"><use href="#phone"/></svg>8 (800) 500-46-24</a><a href="mailto:info@mos-apteki.ru"><svg class="icon"><use href="#mail"/></svg>info@mos-apteki.ru</a></div><p class="contact-note"><svg class="icon"><use href="#clock"/></svg>Рассмотрим предложение за 5 рабочих дней.</p></div>
+        <form id="proposal-form" class="proposal-form" data-hosting="static" action="mailto:info@mos-apteki.ru" method="post" enctype="multipart/form-data">
+          <div class="form-tabs" role="tablist" aria-label="Тип предложения"><button id="supply-tab" type="button" role="tab" data-proposal-type="supply" aria-selected="true" aria-controls="proposal-fields" class="active">Поставки</button><button id="advertising-tab" type="button" role="tab" data-proposal-type="advertising" aria-selected="false" aria-controls="proposal-fields" tabindex="-1">Реклама</button></div>
+          <input type="hidden" name="type" value="supply"><input type="hidden" name="format" value="lightbox">
+          <div id="proposal-fields" role="tabpanel" aria-labelledby="supply-tab">
+            <div class="form-row"><label>Компания<input name="company" type="text" placeholder="Название компании" autocomplete="organization" maxlength="150" required></label><label>Телефон или e-mail<input name="contact" type="text" placeholder="Телефон или e-mail" autocomplete="email" maxlength="150" required></label></div>
+            <label class="task-field">Коротко о задаче<textarea name="message" placeholder="Опишите, что вы предлагаете" rows="1" maxlength="5000" required></textarea></label>
+            <div class="form-actions"><label class="attachment"><input id="attachment" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.jpg,.jpeg,.png,.webp,.txt"><svg class="icon"><use href="#clip"/></svg><span id="attachment-label">Прикрепить предложение</span></label><button class="remove-file" type="button" aria-label="Удалить прикреплённый файл" hidden><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button><button class="button submit-button" type="submit">Открыть письмо <svg class="icon"><use href="#arrow-up"/></svg></button></div>
+            <label class="consent"><input name="consent" type="checkbox" required><span>Я согласен(а) на обработку <button type="button" class="privacy-link" data-privacy>персональных данных</button></span></label>
+          </div>
+          <p class="static-form-note">Предложение откроется в вашей почтовой программе. Вложение добавьте к письму вручную.</p>
+          <p id="form-status" class="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#" aria-label="Московские аптеки — в начало страницы"><img src="assets/logo-footer.svg" width="149" height="43" alt="Московские аптеки"></a><nav aria-label="Навигация в подвале"><a href="#suppliers">Партнёрам</a><a href="#contact">Контакты</a><button type="button" data-privacy>Политика конфиденциальности</button></nav><p>© 2026 Московские аптеки</p></div></footer>
+  <dialog id="privacy-dialog" class="privacy-dialog"><button type="button" class="dialog-close" aria-label="Закрыть политику конфиденциальности"><svg class="icon"><use href="#close"/></svg></button><h2>Политика конфиденциальности</h2><p>Форма подготавливает письмо о поставках и размещении рекламы в сети «Московские аптеки» в вашей почтовой программе. Отправка выполняется вами из почтовой программы.</p><p>При отправке вы даёте согласие на обработку названия компании, контактных данных, текста обращения и приложенного файла для рассмотрения предложения и обратной связи.</p><p>Уточнить порядок обработки данных или отозвать согласие можно по адресу <a href="mailto:info@mos-apteki.ru">info@mos-apteki.ru</a>.</p><p><a href="https://mos-apteki.ru/" target="_blank" rel="noopener noreferrer">Перейти на официальный сайт сети <span aria-hidden="true">↗</span></a></p></dialog>
+</body>
+</html>

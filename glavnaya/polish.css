@@ -1,0 +1,172 @@
+/* Shared edges and equal columns across the page. All sizes follow the mockup scale. */
+:root {
+  --layout-gap: 28rem;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 240ms;
+}
+
+.header-inner { gap: 22rem; }
+.header .main-nav, .header .header-phone, .header .find-pharmacy { position: static; }
+.header .main-nav { margin-left: auto; gap: 19rem; }
+.header .header-phone { margin: 0; }
+.header .find-pharmacy { flex-shrink: 0; }
+
+.suppliers-inner, .advertising-inner, .contact-inner, .map-bottom {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.suppliers-content, .advertising-content, .contact-content { min-width: 0; }
+.products-image { width: 100%; height: 100%; min-height: 245rem; object-position: center; }
+.ad-preview { width: 100%; height: 100%; min-height: 360rem; align-self: stretch; }
+.proposal-form { width: 100%; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.contact-content { align-self: center; }
+.map-view, .list-view { width: 100%; }
+.region-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.region-counts > div + div { padding-left: 17rem; }
+.form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-links { gap: 18rem; flex-wrap: wrap; }
+
+.benefits-inner, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.benefits-inner > div, .benefits-inner > div + div, .benefits-inner > div:last-child {
+  padding-inline: 20rem;
+}
+.benefits-inner > div:first-child { padding-left: 0; }
+.benefits-inner > div:last-child { padding-right: 0; }
+.benefits h2 { white-space: normal; letter-spacing: -.45rem; }
+.steps li, .steps li + li { min-width: 0; padding-inline: 20rem; gap: 17rem; }
+.steps li:first-child { padding-left: 0; }
+.steps li:last-child { padding-right: 0; }
+.steps li > span { flex-shrink: 0; }
+.hero-direction { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-direction p { flex: 1; }
+.hero-direction .button { flex-shrink: 0; }
+
+/* The pointer target stays fixed. Only colors and the decorative arrow move. */
+.button {
+  position: relative;
+  isolation: isolate;
+  transition: background-color 260ms ease, border-color 260ms ease,
+    color 260ms ease, box-shadow 260ms ease;
+}
+.button > .icon, .ad-tab > .icon {
+  transition: transform 280ms var(--motion-ease), color 260ms ease;
+}
+.button:active { transform: none; }
+.main-nav a, .footer nav a, .footer nav button {
+  position: relative;
+  transition: color var(--motion-fast);
+}
+.main-nav a::after, .footer nav a::after, .footer nav button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5rem;
+  height: 1px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--motion-ease);
+}
+.ad-tab {
+  position: relative;
+  transition: background-color 300ms, border-color 300ms, color 300ms;
+}
+.ad-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #00932e09, transparent);
+  opacity: 0;
+  transition: opacity 350ms;
+  pointer-events: none;
+}
+.ad-tab.active::before { opacity: 1; }
+.ad-tab strong, .ad-number { transition: color 300ms; }
+.form-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.form-tabs button { width: 100%; min-width: 0; border-bottom-color: transparent; transition: color 250ms; }
+.form-tabs button.active { border-color: transparent; }
+.form-tabs::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 0;
+  width: 50%;
+  height: 2rem;
+  background: var(--green);
+  transform: translateX(0);
+  transition: transform 500ms var(--motion-ease);
+  pointer-events: none;
+}
+.form-tabs[data-active=advertising]::after { transform: translateX(100%); }
+.view-switch { position: relative; isolation: isolate; }
+.view-switch::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--green);
+  transition: transform 450ms var(--motion-ease);
+}
+.view-switch:has([data-view=list].active)::before { transform: translateX(100%); }
+.view-switch button, .view-switch button.active { background: transparent; transition: color 250ms; }
+.proposal-form, .pharmacy-card, .list-pharmacy, .faq details {
+  transition: border-color 300ms, box-shadow 400ms var(--motion-ease), background-color 300ms;
+}
+.proposal-form:focus-within { box-shadow: 0 8rem 32rem #082e1610; }
+.proposal-form input:not([type=checkbox]):not([type=file]), .proposal-form textarea,
+.region-select select, .map-search input {
+  transition: border-color 250ms, box-shadow 300ms, background-color 250ms;
+}
+.proposal-form input:focus, .proposal-form textarea:focus, .map-search input:focus,
+.region-select select:focus { border-color: var(--green); box-shadow: 0 0 0 3rem #00932e12; }
+.faq summary { transition: background-color 300ms; }
+.faq details[open] { border-color: #a6cfb3; box-shadow: 0 4rem 18rem #0a362208; }
+.faq summary::after { transition: transform 400ms var(--motion-ease), color 250ms; }
+.menu-toggle span { transition: transform 350ms var(--motion-ease), opacity 200ms; }
+.menu-toggle[aria-expanded=true] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded=true] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded=true] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { transform: none; box-shadow: none; }
+  .button:hover > .icon { transform: translate(1.5px, -1.5px); }
+  .pharmacy-actions .button:hover > .icon { transform: translateY(-1px); }
+  .main-nav a:hover::after, .footer nav a:hover::after, .footer nav button:hover::after { transform: scaleX(1); }
+  .ad-tab:hover { background-color: #00932e06; }
+  .ad-tab:hover > .icon { transform: translateX(4px); }
+  .list-pharmacy:hover, .pharmacy-card:hover { border-color: #9acdaa; box-shadow: 0 5rem 18rem #0a36220b; }
+  .faq summary:hover { background-color: #f7faf8; }
+}
+
+/* Added only after the observer is ready; content stays visible without JavaScript. */
+.reveal-pending { opacity: 0; }
+.reveal-pending:focus-within { opacity: 1; }
+
+@media (max-width: 767px) {
+  :root { --layout-gap: 29px; }
+  .header-inner { gap: 0; }
+  .header .header-phone { margin-left: auto; margin-right: 18px; }
+  .header .main-nav { position: absolute; margin: 0; gap: 18px; }
+  .suppliers-inner, .advertising-inner, .contact-inner, .map-bottom { grid-template-columns: minmax(0, 1fr); }
+  .map-bottom { gap: 19px; }
+  .products-image { height: auto; min-height: 0; }
+  .ad-preview { height: auto; min-height: 0; }
+  .benefits-inner, .steps { grid-template-columns: minmax(0, 1fr); }
+  .benefits-inner > div, .benefits-inner > div + div, .benefits-inner > div:last-child { padding: 0 0 0 14px; }
+  .steps li, .steps li + li { padding: 0; gap: 18px; }
+  .steps li > span { width: 28px; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .contact-links { gap: 17px; }
+  .region-counts > div + div { padding-left: 12px; }
+  .form-tabs::after { bottom: -1px; height: 2px; }
+}
+@media (max-width: 365px) {
+  .header .header-phone { margin-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending { opacity: 1; }
+  .button:hover, .button:active, .button:hover > .icon, .ad-tab:hover > .icon { transform: none; }
+}

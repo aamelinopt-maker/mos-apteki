@@ -1,0 +1,191 @@
+/* Spacious rhythm: sections grow with their content instead of fixed mockup heights. */
+body { line-height: 1.55; }
+html { scroll-padding-top: 24rem; }
+.button { min-height: 35rem; line-height: 1.35; }
+.header { height: 61rem; }
+.main-nav, .header-phone { line-height: 1.5; }
+
+.hero { height: auto; min-height: 380rem; }
+.hero-inner { padding-top: 36rem; padding-bottom: 32rem; }
+.hero-eyebrow { line-height: 20rem; }
+.hero h1 { line-height: 1.15; margin-top: 9rem; margin-bottom: 13rem; }
+.hero-description { line-height: 20rem; margin-top: 0; }
+.hero-directions { margin-top: 22rem; }
+.hero-direction h2 { line-height: 21rem; margin-bottom: 7rem; }
+.hero-direction p { line-height: 18rem; margin-top: 0; }
+.hero-direction .button { margin-top: 12rem; }
+.hero-note { line-height: 18rem; margin-top: 17rem; }
+.hero-picture { background-position: 58% center; }
+
+.benefits { height: auto; padding-block: 25rem; }
+.benefits-inner { padding-top: 0; align-items: start; }
+.benefits-inner > div { min-height: 49rem; }
+.benefits h2 { line-height: 24rem; margin-bottom: 5rem; }
+.benefits p { line-height: 20rem; margin-top: 0; }
+
+.suppliers { height: auto; padding-block: 34rem; }
+.suppliers-inner { padding-top: 0; align-items: center; }
+.suppliers-content { margin-top: 0; }
+.suppliers h2 { line-height: 1.2; margin-bottom: 9rem; }
+.suppliers-lead { line-height: 18rem; margin-top: 0; }
+.product-categories { margin-top: 10rem; }
+.product-categories li { padding-block: 7rem; line-height: 18rem; }
+.suppliers-note { margin-top: 13rem; line-height: 18rem; white-space: normal; }
+.suppliers .button { margin-top: 11rem; }
+
+.advertising { height: auto; padding-block: 34rem; }
+.advertising-inner { padding-top: 0; align-items: center; }
+.section-label { line-height: 18rem; }
+.advertising h2 { margin-top: 9rem; margin-bottom: 0; line-height: 1.2; }
+.ad-tabs { margin-top: 18rem; }
+.ad-tab { min-height: 54rem; padding-block: 9rem; align-items: start; }
+.ad-number { line-height: 20rem; }
+.ad-tab strong { line-height: 20rem; margin-bottom: 3rem; }
+.ad-tab small { line-height: 16rem; }
+.ad-tab > .icon { margin-top: 3rem; }
+.advertising-note { line-height: 18rem; margin-top: 17rem; white-space: normal; }
+.advertising .button { min-height: 35rem; margin-top: 11rem; }
+.ad-preview { align-self: center; }
+
+.pharmacies { height: auto; padding-block: 32rem; }
+.pharmacies h2 { line-height: 1.25; margin-bottom: 14rem; }
+.map-toolbar { height: auto; align-items: center; gap: 12rem; margin-bottom: 15rem; }
+.map-toolbar > p { line-height: 20rem; }
+.map-controls { margin-top: 0; }
+.region-select select, .map-search input { height: 32rem; }
+.region-select > .icon { top: 10rem; }
+.map-search > .icon { top: 10rem; }
+.view-switch { height: 32rem; }
+.map-view, .list-view { height: 330rem; }
+.list-view { padding: 12rem; gap: 10rem; }
+.list-pharmacy { padding: 12rem; min-height: 88rem; }
+.list-pharmacy strong { line-height: 20rem; margin-bottom: 4rem; }
+.list-pharmacy span { line-height: 18rem; margin-top: 3rem; }
+.map-bottom { margin-top: 14rem; align-items: start; }
+.pharmacy-card { height: auto; min-height: 110rem; padding-block: 10rem; }
+.pharmacy-card h3 { line-height: 22rem; margin-bottom: 3rem; }
+.pharmacy-card-content > p { line-height: 18rem; }
+.pharmacy-phone { line-height: 18rem; }
+.pharmacy-actions { margin-top: 8rem; }
+.pharmacy-actions .button { min-height: 32rem; }
+.region-counts { margin-top: 8rem; line-height: 26rem; }
+
+.cooperation { min-height: 0; padding-block: 32rem; }
+.cooperation h2 { line-height: 1.25; margin-bottom: 15rem; }
+.steps { margin-top: 0; }
+.steps li { min-height: 54rem; }
+.steps li > span { line-height: 24rem; }
+.steps h3 { line-height: 19rem; margin-bottom: 5rem; }
+.steps p { line-height: 16rem; }
+.cooperation-note { height: auto; min-height: 57rem; margin-top: 22rem; padding-block: 12rem; line-height: 16rem; }
+.cooperation-note > p:first-of-type { white-space: normal; }
+.faq { margin-top: 25rem; }
+.faq h2 { line-height: 27rem; margin-bottom: 12rem; }
+.faq details { margin-bottom: 6rem; }
+.faq summary { min-height: 51rem; padding-block: 9rem; }
+.faq summary strong { line-height: 16rem; margin-bottom: 3rem; }
+.faq summary small { line-height: 16rem; }
+.faq details > p { padding-block: 16rem; line-height: 1.65; }
+
+.contact, .contact:has(.form-status:not([hidden])), .contact:has(textarea:focus) { height: auto; min-height: 0; padding-block: 28rem; }
+.contact-inner { padding-top: 0; align-items: center; }
+.contact-content h2 { line-height: 1.15; margin-bottom: 14rem; }
+.contact-description { margin-top: 0; line-height: 20rem; }
+.contact-links { margin-top: 19rem; }
+.contact-note { line-height: 18rem; margin-top: 11rem; }
+.proposal-form { padding: 12rem; min-height: 0; align-self: center; }
+.form-tabs { height: 27rem; margin-bottom: 10rem; }
+.proposal-form label:not(.attachment):not(.consent) { line-height: 15rem; }
+.proposal-form input:not([type=checkbox]):not([type=file]), .proposal-form textarea { height: 28rem; line-height: 16rem; padding-block: 5rem; margin-top: 3rem; }
+.proposal-form textarea { min-height: 38rem; }
+.task-field { margin-top: 9rem; }
+.form-actions { margin-top: 10rem; }
+.submit-button { min-height: 33rem; }
+.consent { margin-top: 12rem; line-height: 15rem; }
+.footer { height: auto; min-height: 72rem; padding-block: 13rem; }
+.footer-inner { min-height: 43rem; }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 18px; }
+  .header { height: 74px; }
+  .main-nav { top: 74px; }
+  .hero { min-height: 0; }
+  .hero-inner { padding-top: 30px; padding-bottom: 232px; }
+  .hero-eyebrow { line-height: 20px; }
+  .hero h1 { line-height: 1.16; margin-top: 11px; margin-bottom: 17px; }
+  .hero-description { line-height: 21px; }
+  .hero-directions { margin-top: 27px; }
+  .hero-direction h2 { line-height: 21px; margin-bottom: 9px; }
+  .hero-direction p { line-height: 19px; min-height: 62px; }
+  .hero-direction .button, .hero-direction + .hero-direction .button { margin-top: 13px; min-height: 44px; }
+  .hero-note { line-height: 18px; margin-top: 19px; }
+  .benefits { padding-block: 29px; }
+  .benefits-inner { gap: 24px; }
+  .benefits-inner > div { min-height: 0; }
+  .benefits h2 { line-height: 25px; margin-bottom: 6px; }
+  .benefits p, .benefits-inner > div:last-child p { line-height: 22px; }
+  .suppliers, .advertising, .pharmacies, .cooperation { padding-block: 36px; }
+  .suppliers-inner, .advertising-inner { gap: 29px; }
+  .suppliers h2, .advertising h2, .pharmacies h2, .cooperation h2 { line-height: 1.23; }
+  .suppliers h2 { margin-bottom: 13px; }
+  .suppliers-lead { line-height: 21px; }
+  .product-categories { margin-top: 14px; }
+  .product-categories li { padding-block: 12px; line-height: 20px; }
+  .suppliers-note { margin-top: 16px; line-height: 21px; }
+  .suppliers .button { margin-top: 16px; min-height: 44px; }
+  .section-label { line-height: 20px; }
+  .advertising h2 { margin-top: 11px; }
+  .ad-tabs { margin-top: 23px; }
+  .ad-tab { min-height: 67px; padding-block: 11px; }
+  .ad-tab strong { line-height: 23px; margin-bottom: 4px; }
+  .ad-tab small { line-height: 19px; }
+  .ad-number { line-height: 23px; }
+  .advertising-note { margin-top: 20px; line-height: 21px; }
+  .advertising .button { margin-top: 15px; min-height: 44px; }
+  .pharmacies h2 { margin-bottom: 13px; }
+  .map-toolbar { display: block; margin-bottom: 17px; }
+  .map-toolbar > p { line-height: 21px; }
+  .map-controls { margin-top: 17px; margin-bottom: 0; gap: 10px; }
+  .region-select select, .map-search input { height: 41px; }
+  .region-select > .icon, .map-search > .icon { top: 13px; }
+  .view-switch { height: 39px; }
+  .map-view, .list-view { height: 350px; }
+  .map-bottom { margin-top: 16px; gap: 19px; }
+  .pharmacy-card { padding: 14px 12px; }
+  .pharmacy-card h3 { line-height: 25px; margin-bottom: 5px; }
+  .pharmacy-card-content > p { line-height: 21px; }
+  .pharmacy-phone { line-height: 22px; }
+  .pharmacy-actions { margin-top: 11px; }
+  .pharmacy-actions .button { min-height: 41px; }
+  .region-counts { margin-top: 0; line-height: 25px; }
+  .steps { margin-top: 21px; gap: 24px; }
+  .steps li { min-height: 0; }
+  .steps h3 { line-height: 23px; margin-bottom: 6px; }
+  .steps p { line-height: 21px; }
+  .cooperation-note { margin-top: 26px; padding-block: 16px; line-height: 21px; }
+  .cooperation-note > p:last-of-type { padding-top: 13px; margin-top: 5px; }
+  .faq { margin-top: 31px; }
+  .faq h2 { line-height: 29px; margin-bottom: 16px; }
+  .faq details { margin-bottom: 8px; }
+  .faq summary { min-height: 78px; padding-block: 14px; }
+  .faq summary strong { line-height: 19px; margin-bottom: 6px; }
+  .faq summary small { line-height: 19px; }
+  .contact, .contact:has(.form-status:not([hidden])), .contact:has(textarea:focus) { padding-block: 34px; }
+  .contact-inner { gap: 29px; }
+  .contact-content h2 { line-height: 1.2; margin-bottom: 17px; }
+  .contact-description { line-height: 23px; }
+  .contact-links { margin-top: 23px; gap: 17px; }
+  .contact-note { margin-top: 14px; line-height: 20px; }
+  .proposal-form { padding: 15px; }
+  .form-tabs { height: 39px; margin-bottom: 16px; }
+  .proposal-form label:not(.attachment):not(.consent) { line-height: 21px; }
+  .form-row { gap: 14px; }
+  .proposal-form input:not([type=checkbox]):not([type=file]), .proposal-form textarea { height: 43px; padding-block: 10px; line-height: 21px; margin-top: 5px; }
+  .proposal-form textarea { min-height: 77px; }
+  .task-field { margin-top: 14px; }
+  .form-actions { margin-top: 16px; gap: 13px; }
+  .submit-button { min-height: 44px; }
+  .consent { margin-top: 16px; line-height: 19px; }
+  .footer { min-height: 0; padding-block: 26px; }
+  .footer-inner { gap: 21px; }
+}

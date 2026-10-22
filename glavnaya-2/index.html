@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008e29">
+  <meta name="description" content="Поставки продукции и реклама в аптечной сети СКФО. Московские аптеки: 5 регионов, собственная логистика и персональный менеджер.">
+  <title>Партнёрство с сетью «Московские аптеки»</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/roboto-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/roboto-700.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="spacing.css">
+  <link rel="stylesheet" href="polish.css">
+  <script src="assets/map-config.js" defer></script>
+  <script src="assets/pharmacies.js" defer></script>
+  <script src="map.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
+<style>.static-form-note{margin-top:12rem;font-size:11rem;line-height:1.5;color:#526455}.form-status a{color:inherit;text-decoration:underline}@media(max-width:767px){.static-form-note{font-size:12px;line-height:1.5}}</style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="m6.5 3 4 5-2.7 2.5a14 14 0 0 0 5.7 5.7l2.5-2.7 5 4c-1 3.7-4 4.6-7.3 2.9C8.4 17.6 4.9 14.1 2.6 8.3.9 5 2.8 2.7 6.5 3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 4h20v16H2Z" fill="currentColor" stroke="none"/><path d="m2 5 10 9L22 5" stroke="white" stroke-width="1.7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 23S3 14 3 8a9 9 0 0 1 18 0c0 6-9 15-9 15Z" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="3.3" fill="white" stroke="none"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path d="m9 13 7-7a3 3 0 0 1 4 4L10 20a5 5 0 0 1-7-7L13 3a3.5 3.5 0 0 1 5 5L8 18a2 2 0 0 1-3-3L15 5"/></symbol>
+    <symbol id="document" viewBox="0 0 24 28"><path d="M6 2h9l6 6v17H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M15 2v6h6M8 12h10M8 16h10M8 20h10M2 6v18a3 3 0 0 0 3 3h13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Московские аптеки — главная"><img src="assets/logo.svg" width="149" height="43" alt="Московские аптеки"></a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="#suppliers">Поставщикам</a><a href="#advertisers">Рекламодателям</a><a href="#pharmacies">География</a>
+      </nav>
+      <a class="header-phone" href="tel:88005004624"><svg class="icon"><use href="#phone"/></svg>8 (800) 500-46-24</a>
+      <a class="button button-outline find-pharmacy" href="#pharmacies">Найти аптеку <svg class="icon"><use href="#arrow-up"/></svg></a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-picture" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">Партнёрство с «Московскими аптеками»</p>
+        <h1 id="hero-title">Поставки и реклама<br><span>в аптечной сети СКФО</span></h1>
+        <p class="hero-description">Для производителей, дистрибьюторов и рекламодателей.</p>
+        <div class="hero-directions">
+          <div class="hero-direction"><h2>Поставки продукции</h2><p>Лекарства, БАД, медизделия<br>и товары для здоровья.</p><a class="button" href="#contact" data-proposal="supply">Предложить продукцию <svg class="icon"><use href="#arrow-up"/></svg></a></div>
+          <div class="hero-direction"><h2>Реклама в аптеках</h2><p>Лайтбоксы, плакаты, роллапы<br>и объёмные макеты.</p><a class="button button-outline" href="#contact" data-proposal="advertising">Обсудить рекламу <svg class="icon"><use href="#arrow-up"/></svg></a></div>
+        </div>
+        <p class="hero-note">Рассмотрим предложение за 5 рабочих дней.</p>
+      </div>
+    </section>
+    <section class="benefits section-line" aria-label="Преимущества сотрудничества">
+      <div class="container benefits-inner">
+        <div><h2>5 регионов</h2><p>Северного Кавказа</p></div>
+        <div><h2>Свой распределительный центр</h2><p>и логистика</p></div>
+        <div><h2>Персональный менеджер</h2><p>для обсуждения сотрудничества</p></div>
+      </div>
+    </section>
+    <section id="suppliers" class="suppliers section-line" aria-labelledby="suppliers-title">
+      <div class="container suppliers-inner">
+        <img class="products-image" src="assets/products.webp" alt="Лекарства, косметика, медицинские изделия и товары для здоровья" width="338" height="207">
+        <div class="suppliers-content">
+          <h2 id="suppliers-title">Предложите продукцию<br>для аптечной сети</h2>
+          <p class="suppliers-lead">Рассматриваем предложения в категориях:</p>
+          <ul class="product-categories"><li>Лекарственные препараты</li><li>БАД и витамины</li><li>Медицинские изделия</li><li>Косметика и уход</li><li>Детские товары</li><li>Ортопедия</li></ul>
+          <p class="suppliers-note">Ассортимент, объёмы и условия поставок обсудим индивидуально.</p>
+          <a class="button" href="#contact" data-proposal="supply">Отправить предложение <svg class="icon"><use href="#arrow-up"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="advertisers" class="advertising section-line" aria-labelledby="advertising-title">
+      <div class="container advertising-inner">
+        <div class="advertising-content">
+          <p class="section-label">02 / Рекламодателям</p>
+          <h2 id="advertising-title">Покажите бренд там,<br>где выбирают</h2>
+          <div class="ad-tabs" role="tablist" aria-label="Рекламные форматы" aria-orientation="vertical">
+            <button id="ad-tab-0" class="ad-tab active" role="tab" aria-selected="true" aria-controls="ad-preview" data-format="lightbox"><span class="ad-number">01</span><span><strong>Лайтбоксы</strong><small>Подсвеченное размещение в торговом зале.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-1" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="poster"><span class="ad-number">02</span><span><strong>Плакаты</strong><small>Уголки в зоне ожидания.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-2" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="rollup"><span class="ad-number">03</span><span><strong>Роллапы</strong><small>Для промо и запуска продукта.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+            <button id="ad-tab-3" class="ad-tab" role="tab" aria-selected="false" aria-controls="ad-preview" tabindex="-1" data-format="display"><span class="ad-number">04</span><span><strong>Объёмные макеты</strong><small>Упаковка как визуальный акцент.</small></span><svg class="icon"><use href="#arrow-right"/></svg></button>
+          </div>
+          <p class="advertising-note">Подберём точки, формат и период под вашу задачу.</p>
+          <a class="button" href="#contact" data-proposal="advertising">Обсудить размещение <svg class="icon"><use href="#arrow-up"/></svg></a>
+        </div>
+        <figure id="ad-preview" class="ad-preview" role="tabpanel" aria-labelledby="ad-tab-0" data-format="lightbox" tabindex="0">
+          <img src="assets/lightbox.webp" alt="Световой лайтбокс Московских аптек в торговом зале" width="400" height="309">
+          <div class="format-stage" aria-hidden="true" hidden><div class="format-object"><img src="assets/logo.svg" alt=""><strong>Забота<br>о здоровье<br>рядом</strong><svg class="format-leaves" viewBox="0 0 180 180" fill="none"><path d="M90 180C85 120 110 65 130 10" stroke="#00892b" stroke-width="4"/><path d="M103 131C56 135 23 104 17 75c43-2 76 16 86 56Z" fill="#389b40"/><path d="M112 100c5-45 27-63 56-67 7 34-16 58-56 67Z" fill="#71b342"/><path d="M94 165C54 167 34 149 28 126c32-6 56 10 66 39Z" fill="#008b2d"/><path d="M123 69c-26-11-40-34-35-56 28 8 42 30 35 56Z" fill="#88ba4b"/><path d="M100 152c23-30 43-35 69-25-17 28-42 34-69 25Z" fill="#50a647"/></svg></div></div>
+          <div class="ad-format-detail" hidden><strong id="ad-format-name"></strong><p id="ad-format-description"></p></div>
+        </figure>
+      </div>
+    </section>
+    <section id="pharmacies" class="pharmacies section-line" aria-labelledby="pharmacies-title">
+      <div class="container">
+        <h2 id="pharmacies-title">Все аптеки сети — на одной карте</h2>
+        <div class="map-toolbar">
+          <p id="pharmacy-count" aria-live="polite">25 адресов, опубликованных на сайте</p>
+          <div class="map-controls">
+            <label class="region-select"><span class="sr-only">Регион</span><select id="region"><option value="all">Все регионы</option value="chechnya">Чечня</option><option value="ingushetia">Ингушетия</option><option value="kbr">Кабардино-Балкария</option><option value="dagestan">Дагестан</option><option value="ossetia">Северная Осетия — Алания</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+            <label class="map-search"><svg class="icon"><use href="#search"/></svg><span class="sr-only">Поиск аптеки по городу или адресу</span><input id="pharmacy-search" type="search" placeholder="Город или адрес" autocomplete="off"></label>
+            <div class="view-switch" role="group" aria-label="Вид аптек"><button type="button" data-view="map" aria-pressed="true" class="active">Карта</button><button type="button" data-view="list" aria-pressed="false">Список</button></div>
+          </div>
+        </div>
+        <div id="map-view" class="map-view" aria-label="Интерактивная карта аптек Северного Кавказа">
+          <div id="pharmacy-map" class="pharmacy-map" tabindex="0" aria-label="Яндекс Карта аптек Московские аптеки"></div>
+          <div class="map-empty" hidden><strong>Аптеки не найдены</strong><p>Попробуйте другой город, адрес или регион.</p><button class="button" type="button" data-reset-search>Сбросить поиск</button></div>
+        </div>
+        <div id="list-view" class="list-view" aria-label="Список аптек" hidden></div>
+        <div class="map-bottom">
+          <article class="pharmacy-card" id="selected-pharmacy" aria-label="Выбранная аптека" aria-live="polite">
+            <svg class="icon card-pin"><use href="#pin"/></svg>
+            <div class="pharmacy-card-content"><h3 id="selected-city">Грозный</h3><p id="selected-address">пр-т Эсамбаева, 12/64</p><a id="selected-phone" class="pharmacy-phone" href="tel:+78005004671">8 (800) 500-46-71</a><div class="pharmacy-actions"><a id="selected-route" class="button" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~Грозный%2C%20пр-т%20Эсамбаева%2012%2F64&amp;rtt=auto">Маршрут <svg class="icon"><use href="#arrow-up"/></svg></a><a id="selected-call" class="button button-outline" href="tel:+78005004671"><svg class="icon"><use href="#phone"/></svg>Позвонить</a></div></div>
+          </article>
+          <div class="region-counts"><div><p>Чечня — <b>9</b></p><p>Ингушетия — <b>7</b></p><p>Кабардино-Балкария — <b>6</b></p></div><div><p>Дагестан — <b>2</b></p><p>Северная Осетия — Алания — <b>1</b></p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="cooperation" aria-labelledby="cooperation-title">
+      <div class="container">
+        <h2 id="cooperation-title">Понятный путь к сотрудничеству</h2>
+        <ol class="steps"><li><span>01</span><div><h3>Предложение</h3><p>Расскажите о продукции<br>или рекламной задаче.</p></div></li><li><span>02</span><div><h3>Обсуждение</h3><p>Уточним географию, документы<br>и условия.</p></div></li><li><span>03</span><div><h3>Согласование</h3><p>Закрепим договорённости<br>перед началом работы.</p></div></li></ol>
+        <div class="cooperation-note"><svg class="icon"><use href="#document"/></svg><p>Для первого обращения: описание задачи, каталог или КП и контакт для связи.</p><p>Оплата, возвраты, логистика и бюджет<br>согласуются индивидуально.</p></div>
+        <div class="faq"><h2>Ответы до первого звонка</h2>
+          <details><summary><span><strong>Можно обратиться небольшой компанией?</strong><small>Да, рассмотрим предложение и обсудим подходящий формат.</small></span><span class="faq-toggle" aria-hidden="true">+</span></summary><p>Пришлите краткое описание компании и продукции или рекламной задачи. Обсудим подходящие аптеки, объём поставок или формат размещения с учётом ваших возможностей.</p></details>
+          <details><summary><span><strong>Какие документы потребуются?</strong><small>Перечень зависит от категории товара. Уточним его при обсуждении.</small></span><span class="faq-toggle" aria-hidden="true">+</span></summary><p>Для первого обращения достаточно каталога или коммерческого предложения и контакта для связи. Менеджер уточнит перечень документов для вашей категории товара и условий сотрудничества.</p></details>
+          <details><summary><span><strong>Как согласуются оплата и возвраты?</strong><small>Индивидуально, с фиксацией условий в договоре.</small></span><span class="faq-toggle" aria-hidden="true">+</span></summary><p>Порядок оплаты, сроки, логистику и условия возврата обсудим до начала работы. Все согласованные условия закрепим в договоре.</p></details>
+          <details><summary><span><strong>От чего зависит стоимость рекламы?</strong><small>От формата, количества аптек и периода размещения.</small></span><span class="faq-toggle" aria-hidden="true">+</span></summary><p>Стоимость рассчитывается под задачу: учитываются рекламный формат, выбранные аптеки, период размещения и изготовление материалов. Отправьте заявку, чтобы обсудить варианты.</p></details>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="contact-content"><h2 id="contact-title">Начнём<br><span>с вашего предложения.</span></h2><p class="contact-description">Свяжитесь с нами любым удобным способом<br>или оставьте заявку на сайте.</p><div class="contact-links"><a href="tel:88005004624"><svg class="icon"><use href="#phone"/></svg>8 (800) 500-46-24</a><a href="mailto:info@mos-apteki.ru"><svg class="icon"><use href="#mail"/></svg>info@mos-apteki.ru</a></div><p class="contact-note"><svg class="icon"><use href="#mail"/></svg>Рассмотрим предложение за 5 рабочих дней.</p></div>
+        <form id="proposal-form" class="proposal-form" data-hosting="static" action="mailto:info@mos-apteki.ru" method="post" enctype="multipart/form-data">
+          <div class="form-tabs" role="tablist" aria-label="Тип предложения"><button id="supply-tab" type="button" role="tab" data-proposal-type="supply" aria-selected="true" aria-controls="proposal-fields" class="active">Поставки</button><button id="advertising-tab" type="button" role="tab" data-proposal-type="advertising" aria-selected="false" aria-controls="proposal-fields" tabindex="-1">Реклама</button></div>
+          <input type="hidden" name="type" value="supply"><input type="hidden" name="format" value="lightbox">
+          <div id="proposal-fields" role="tabpanel" aria-labelledby="supply-tab">
+            <div class="form-row"><label>Компания<input name="company" type="text" placeholder="Название компании" autocomplete="organization" maxlength="150" required></label><label>Телефон или e-mail<input name="contact" type="text" placeholder="+7 (___) ___-__-__ или e-mail" autocomplete="email" maxlength="150" required></label></div>
+            <label class="task-field">Коротко о задаче<textarea name="message" placeholder="Опишите, что вы предлагаете" rows="1" maxlength="5000" required></textarea></label>
+            <div class="form-actions"><label class="attachment"><input id="attachment" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.jpg,.jpeg,.png,.webp,.txt"><svg class="icon"><use href="#clip"/></svg><span id="attachment-label">Прикрепить предложение</span></label><button class="remove-file" type="button" aria-label="Удалить прикреплённый файл" hidden>×</button><button class="button submit-button" type="submit">Открыть письмо <svg class="icon"><use href="#arrow-up"/></svg></button></div>
+            <label class="consent"><input name="consent" type="checkbox" required><span>Я согласен(а) на обработку <button type="button" class="privacy-link" data-privacy>персональных данных</button></span></label>
+          </div>
+          <p class="static-form-note">Предложение откроется в вашей почтовой программе. Вложение добавьте к письму вручную.</p>
+          <p id="form-status" class="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#" aria-label="Московские аптеки — в начало страницы"><img src="assets/logo-footer.svg" width="149" height="43" alt="Московские аптеки"></a><nav aria-label="Навигация в подвале"><a href="#suppliers">Партнёрам</a><a href="#contact">Контакты</a><button type="button" data-privacy>Политика конфиденциальности</button></nav><p>© 2026 Московские аптеки</p></div></footer>
+  <dialog id="privacy-dialog" class="privacy-dialog"><button type="button" class="dialog-close" aria-label="Закрыть политику конфиденциальности"><svg class="icon"><use href="#close"/></svg></button><h2>Политика конфиденциальности</h2><p>Форма подготавливает письмо о поставках и размещении рекламы в сети «Московские аптеки» в вашей почтовой программе. Отправка выполняется вами из почтовой программы.</p><p>При отправке вы даёте согласие на обработку названия компании, контактных данных, текста обращения и приложенного файла для рассмотрения предложения и обратной связи.</p><p>Уточнить порядок обработки данных или отозвать согласие можно по адресу <a href="mailto:info@mos-apteki.ru">info@mos-apteki.ru</a>.</p><p><a href="https://mos-apteki.ru/" target="_blank" rel="noopener noreferrer">Перейти на официальный сайт сети <span aria-hidden="true">↗</span></a></p></dialog>
+</body>
+</html>
