@@ -97,4 +97,32 @@
   new MutationObserver(() => { if (dialog.open) fade(dialog, { from: .6, duration: 160 }); }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   const nav = document.querySelector('.main-nav');
   new MutationObserver(() => { if (nav.classList.contains('open')) fade(nav, { from: .6, duration: 160 }); }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  // Keep native details semantics and animate only the answer body.
+  const faqAnimations=new Map();
+  document.querySelectorAll('.faq details').forEach(item=>{
+    const question=item.querySelector('summary');
+    const answer=item.querySelector(':scope > p');
+    if(!question || !answer)return;
+    question.addEventListener('click',event=>{
+      event.preventDefault();
+      const opening=!item.open || item.hasAttribute('data-faq-closing');
+      const current=getComputedStyle(answer);
+      const start={height:item.open?answer.getBoundingClientRect().height+'px':'0px',paddingTop:item.open?current.paddingTop:'0px',paddingBottom:item.open?current.paddingBottom:'0px',opacity:item.open?current.opacity:'0'};
+      faqAnimations.get(item)?.cancel();faqAnimations.delete(item);
+      item.toggleAttribute('data-faq-closing',!opening);
+      answer.inert=!opening;
+      if(preference.matches || !answer.animate){item.open=opening;item.removeAttribute('data-faq-closing');answer.inert=false;return;}
+      item.open=true;
+      const natural=getComputedStyle(answer);
+      const end=opening?{height:answer.getBoundingClientRect().height+'px',paddingTop:natural.paddingTop,paddingBottom:natural.paddingBottom,opacity:'1'}:{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:'0'};
+      const animation=answer.animate([start,end],{duration:350,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+      faqAnimations.set(item,animation);
+      animation.addEventListener('finish',()=>{
+        if(faqAnimations.get(item)!==animation)return;
+        item.open=opening;item.removeAttribute('data-faq-closing');answer.inert=false;
+        faqAnimations.delete(item);animation.cancel();
+      },{once:true});
+    });
+  });
+  preference.addEventListener('change',()=>{if(preference.matches)faqAnimations.forEach(animation=>animation.finish());});
 })();

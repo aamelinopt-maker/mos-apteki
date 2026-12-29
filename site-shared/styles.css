@@ -630,3 +630,26 @@ body { overflow-wrap: anywhere; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .motion-pending { opacity: 1; }
 }
+
+/* Shared FAQ appearance approved from the partnership page. */
+.faq > h2 { font-size:calc(26 * var(--unit)); line-height:1.2; letter-spacing:calc(-.6 * var(--unit)); margin-bottom:var(--group-gap); }
+.faq details { margin:0; border:1px solid var(--line); border-radius:calc(4 * var(--unit)); overflow:hidden; transition:border-color 200ms; }
+.faq details + details { margin-top:calc(8 * var(--unit)); }
+.faq details[open] { border-color:var(--line); box-shadow:none; }
+.faq details[open]:not([data-faq-closing]) { border-color:var(--green); }
+.faq summary { min-height:0; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:calc(14 * var(--unit)); font-size:var(--type-caption); line-height:1.5; transition:background-color 200ms; }
+.faq summary strong { font-size:inherit; line-height:inherit; font-weight:500; margin:0; }
+.faq summary small { font-size:.875em; line-height:1.5; color:var(--muted); margin-top:.375rem; }
+.faq summary:hover, .faq details[open]:not([data-faq-closing]) summary { background:#e8f5eb; }
+.faq .faq-toggle { display:grid; place-items:center; width:1.75rem; height:1.75rem; border:2px solid var(--green); border-radius:50%; color:var(--green); transform:none; transition:transform 300ms cubic-bezier(.22,1,.36,1), background-color 200ms, color 200ms; }
+.faq .faq-toggle .icon { width:1rem; height:1rem; }
+.faq details[open]:not([data-faq-closing]) .faq-toggle { transform:rotate(45deg); background:var(--green); color:#fff; }
+.faq details > p { overflow:hidden; max-width:none; padding:0 calc(14 * var(--unit)) calc(14 * var(--unit)); font-size:var(--type-caption); line-height:1.65; color:var(--muted); }
+@media (max-width:767px) {
+ .faq > h2 { font-size:1.6875rem; letter-spacing:-.025rem; margin-bottom:1.5rem; }
+ .faq summary { padding:1rem; font-size:.9375rem; }
+ .faq details > p { padding:0 1rem 1rem; font-size:.9375rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .faq details, .faq summary, .faq .faq-toggle { transition:none; }
+}
