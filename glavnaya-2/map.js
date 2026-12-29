@@ -7,9 +7,12 @@
   function loadYandex() {
     if (window.ymaps?.Map) return new Promise((resolve, reject) => window.ymaps.ready(() => resolve(window.ymaps), reject));
     if (loader) return loader;
+    // Keep the connection used by the published reference. SDK availability
+    // is checked at runtime; configuration alone does not determine success.
+    const config = window.PHARMACY_MAP_CONFIG || {};
+    const apiUrl = new URL(config.apiUrl || 'https://api-maps.yandex.ru/2.1/');
     loader = new Promise((resolve, reject) => {
-      const config = window.PHARMACY_MAP_CONFIG || {};
-      const url = new URL(config.apiUrl || 'https://api-maps.yandex.ru/2.1/');
+      const url = new URL(apiUrl);
       url.searchParams.set('lang', config.lang || 'ru_RU');
       if (config.apiKey) url.searchParams.set('apikey', config.apiKey);
       const script = document.createElement('script');
@@ -111,15 +114,20 @@
       this.element.removeAttribute('aria-busy');
       const box = document.createElement('div'); box.className = 'yandex-map-state yandex-map-error'; box.setAttribute('role', 'status');
       const title = document.createElement('strong'); title.textContent = 'Не удалось загрузить Яндекс Карту';
-      const text = document.createElement('p'); text.textContent = 'Проверьте подключение к интернету или выберите аптеку в списке.';
-      const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'button'; retry.textContent = 'Повторить загрузку';
+      const text = document.createElement('p'); text.textContent = 'Выберите аптеку в списке: там доступны адрес, телефон и маршрут в Яндекс Картах.';
+      const chooseList = document.createElement('button'); chooseList.type = 'button'; chooseList.className = 'button'; chooseList.textContent = 'Посмотреть адреса';
+      chooseList.addEventListener('click', () => {
+        document.querySelector('[data-view="list"]').click();
+        document.querySelector('.list-pharmacy')?.focus({ preventScroll: true });
+      });
+      const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'button button-outline'; retry.textContent = 'Повторить загрузку';
       retry.addEventListener('click', () => { this.map?.destroy(); this.map = null; this.placemarks.clear(); this.showLoading(); this.ready = this.initialize(); });
       const link = document.createElement('a'); link.className = 'yandex-map-external'; link.textContent = 'Открыть в Яндекс Картах ↗'; link.target = '_blank'; link.rel = 'noopener noreferrer';
       const url = new URL('https://yandex.ru/maps/');
       url.searchParams.set('ll', '45.9,43.05'); url.searchParams.set('z', '7');
       url.searchParams.set('pt', this.items.map(p => `${p.lng},${p.lat},pm2gnm${p.id}`).join('~'));
       link.href = url.href;
-      box.append(title, text, retry, link); this.element.replaceChildren(box);
+      box.append(title, text, chooseList, retry, link); this.element.replaceChildren(box);
     }
 
     syncItems() {

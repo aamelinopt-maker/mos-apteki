@@ -1,0 +1,11 @@
+/* Map keeps its reserved size through loading, errors, filtering and view changes. */
+.pharmacy-map { width: 100%; height: 100%; position: relative; isolation: isolate; background: var(--soft); font: 400 var(--type-caption)/1.6 Roboto, Arial, sans-serif; }
+.yandex-map-state { width: 100%; height: 100%; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; color: var(--muted); background: var(--soft); }
+.yandex-map-state > strong { font-size: var(--type-subheading); line-height: 1.4; color: var(--ink); font-weight: 500; }
+.yandex-map-state > p { max-width: 24rem; font-size: var(--type-caption); line-height: 1.6; }
+.yandex-map-spinner { width: 1.75rem; height: 1.75rem; border: 3px solid #d6e5d9; border-top-color: var(--green); border-radius: 50%; animation: map-spin .8s linear infinite; }
+.yandex-map-external { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--action); text-decoration: underline; line-height: 1.6; }
+.pharmacy-popup { font: 400 16px/1.6 Roboto, Arial, sans-serif; }
+.pharmacy-popup-phone { color: #007b25; font: 500 16px/1.6 Roboto, Arial, sans-serif; }
+@keyframes map-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .yandex-map-spinner { animation: none; } }

@@ -80,22 +80,21 @@
   renderPharmacies();
 
   const adFormats = {
-    lightbox: ['Лайтбоксы', 'Подсвеченное размещение в торговом зале.'],
-    poster: ['Плакаты', 'Размещение печатных материалов в зоне ожидания и у касс. Подберём точки и размеры под вашу рекламную задачу.'],
-    rollup: ['Роллапы', 'Отдельно стоящие рекламные конструкции для промо и запуска продукта. Обсудим доступные места и период размещения.'],
-    display: ['Объёмные макеты', 'Макеты упаковки для привлечения внимания в торговом зале. Обсудим размеры, изготовление и размещение.']
+    lightbox: 'Подсвеченное размещение в торговом зале. Подберём аптеки и период размещения под вашу задачу.',
+    poster: 'Размещение печатных материалов в зоне ожидания и у касс. Подберём точки и размеры под вашу рекламную задачу.',
+    rollup: 'Отдельно стоящие рекламные конструкции для промо и запуска продукта. Обсудим доступные места и период размещения.',
+    display: 'Макеты упаковки для привлечения внимания в торговом зале. Обсудим размеры, изготовление и размещение.'
   };
   function selectAd(button) {
     $$('.ad-tab').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-selected', String(active)); item.tabIndex = active ? 0 : -1; });
     const key = button.dataset.format;
     const preview = $('#ad-preview'); preview.dataset.format = key; preview.setAttribute('aria-labelledby', button.id);
-    $('.ad-format-detail').hidden = key === 'lightbox';
-    $('.format-stage').hidden = key === 'lightbox';
-    $('#ad-format-name').textContent = adFormats[key][0]; $('#ad-format-description').textContent = adFormats[key][1];
+    $('#ad-format-description').textContent = adFormats[key];
     $('[name="format"]').value = key;
     document.dispatchEvent(new CustomEvent('ad-format-change'));
   }
   $$('.ad-tab').forEach(button => button.addEventListener('click', () => selectAd(button)));
+  selectAd($('.ad-tab.active'));
   function keyboardTabs(selector, keys, activate) {
     $$(selector).forEach((button, index, buttons) => button.addEventListener('keydown', event => {
       let next;
@@ -108,23 +107,35 @@
     }));
   }
   keyboardTabs('.ad-tab', ['ArrowDown', 'ArrowUp'], selectAd);
-  function setProposalType(type) {
-    $('[name="type"]').value = type;
-    $$('[data-proposal-type]').forEach(button => { const active = button.dataset.proposalType === type; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
-    $('#proposal-fields').setAttribute('aria-labelledby', type === 'supply' ? 'supply-tab' : 'advertising-tab');
-    $('[name="message"]').placeholder = type === 'supply' ? 'Опишите, что вы предлагаете' : 'Формат, география и период размещения';
-    $('.form-tabs').dataset.active = type;
-    document.dispatchEvent(new CustomEvent('proposal-type-change'));
-  }
-  $$('[data-proposal-type]').forEach(button => button.addEventListener('click', () => setProposalType(button.dataset.proposalType)));
   $$('[data-proposal]').forEach(link => link.addEventListener('click', () => {
-    setProposalType(link.dataset.proposal);
     $('#form-status').hidden = true;
   }));
-  keyboardTabs('[data-proposal-type]', ['ArrowRight', 'ArrowLeft'], button => setProposalType(button.dataset.proposalType));
   const menuToggle = $('.menu-toggle');
-  menuToggle.addEventListener('click', () => { const expanded = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(expanded)); menuToggle.setAttribute('aria-label', expanded ? 'Закрыть меню' : 'Открыть меню'); $('.main-nav').classList.toggle('open', expanded); });
-  $$('.main-nav a').forEach(link => link.addEventListener('click', () => { $('.main-nav').classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Открыть меню'); }));
+  const mainNav = $('.main-nav');
+  const companyMenu = $('.nav-company');
+  const companyToggle = $('.nav-company > summary');
+  function setMenuOpen(expanded) {
+    menuToggle.setAttribute('aria-expanded', String(expanded));
+    menuToggle.setAttribute('aria-label', expanded ? 'Закрыть меню' : 'Открыть меню');
+    mainNav.classList.toggle('open', expanded);
+    if (!expanded) companyMenu.open = false;
+  }
+  menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  $$('.main-nav a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('click', event => { if (!companyMenu.contains(event.target)) companyMenu.open = false; });
+  document.addEventListener('focusin', event => { if (!companyMenu.contains(event.target)) companyMenu.open = false; });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (companyMenu.open) {
+      companyMenu.open = false;
+      companyToggle.focus();
+      return;
+    }
+    if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    const focusInMenu = mainNav.contains(document.activeElement);
+    setMenuOpen(false);
+    if (focusInMenu) menuToggle.focus();
+  });
   const privacyDialog = $('#privacy-dialog');
   $$('[data-privacy]').forEach(button => button.addEventListener('click', () => privacyDialog.showModal()));
   $('.dialog-close').addEventListener('click', () => privacyDialog.close());
@@ -140,6 +151,7 @@
     $('#attachment-label').textContent = file ? file.name : 'Прикрепить предложение';
     $('#attachment-label').title = file ? file.name : 'PDF, документы, таблицы, презентации, ZIP или изображения — до 10 МБ';
     $('.remove-file').hidden = !file;
+    $('.attachment').classList.toggle('has-file', Boolean(file));
   }
   attachment.addEventListener('change', () => {
     const file = attachment.files[0];
@@ -147,10 +159,8 @@
     else status.hidden = true;
     updateAttachment();
   });
-  $('.remove-file').addEventListener('click', () => { attachment.value = ''; updateAttachment(); });
-  $('[name="contact"]').addEventListener('input', event => event.target.setCustomValidity(''));
-  $('[name="company"]').addEventListener('input', event => event.target.setCustomValidity(''));
-  $('[name="message"]').addEventListener('input', event => event.target.setCustomValidity(''));
+  $('.remove-file').addEventListener('click', () => { attachment.value = ''; updateAttachment(); attachment.focus(); });
+  $$('[name="company"],[name="phone"],[name="email"]').forEach(input => input.addEventListener('input', event => event.target.setCustomValidity('')));
   function fileToBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -161,46 +171,28 @@
     event.preventDefault();
     if (submit.disabled) return;
     const data = new FormData(form);
+    const personName = String(data.get('name') || '').trim();
     const company = String(data.get('company')).trim();
-    const contact = String(data.get('contact')).trim();
-    const message = String(data.get('message')).trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    const isPhone = /^[+\d\s()\-]+$/.test(contact) && contact.replace(/\D/g, '').length >= 10 && contact.replace(/\D/g, '').length <= 15;
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const isPhone = /^[+\d\s()\-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 10 && phone.replace(/\D/g, '').length <= 15;
     if (!company) { $('[name="company"]').setCustomValidity('Укажите название компании.'); $('[name="company"]').reportValidity(); return; }
-    if (!isEmail && !isPhone) { $('[name="contact"]').setCustomValidity('Укажите корректный телефон или e-mail.'); $('[name="contact"]').reportValidity(); return; }
-    if (!message) { $('[name="message"]').setCustomValidity('Кратко опишите ваше предложение.'); $('[name="message"]').reportValidity(); return; }
+    if (!isPhone) { $('[name="phone"]').setCustomValidity('Укажите корректный телефон.'); $('[name="phone"]').reportValidity(); return; }
+    if (email && !isEmail) { $('[name="email"]').setCustomValidity('Укажите корректный e-mail.'); $('[name="email"]').reportValidity(); return; }
     if (!form.reportValidity()) return;
     const file = attachment.files[0];
-    if (form.dataset.hosting === 'static') {
-      const type = data.get('type') === 'advertising' ? 'Реклама в аптеках' : 'Поставки продукции';
-      const subject = `${type}: ${company}`;
-      const body = [
-        `Компания: ${company}`,
-        `Контакт: ${contact}`,
-        `Направление: ${type}`,
-        type === 'Реклама в аптеках' ? `Формат: ${$('.ad-tab.active strong').textContent}` : '',
-        '', message,
-        file ? `\nВложение: ${file.name}. Прикрепите этот файл к письму вручную.` : '',
-        '\nСогласие на обработку персональных данных предоставлено.'
-      ].filter(line => line !== '').join('\n');
-      const url = `mailto:info@mos-apteki.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showStatus('Черновик открыт в почтовой программе. Отправьте письмо, чтобы передать предложение.' + (file ? ' Выбранный файл нужно прикрепить к письму вручную.' : ''));
-      status.append(document.createTextNode(' '));
-      const retry = document.createElement('a');
-      retry.href = url; retry.textContent = 'Открыть письмо ещё раз';
-      status.append(retry);
-      window.location.href = url;
-      return;
-    }
     submit.disabled = true; submit.setAttribute('aria-busy', 'true'); status.hidden = true;
     try {
+      if (form.dataset.hosting === 'static') throw new Error('В этой демонстрационной версии отправка заявки недоступна. Свяжитесь с нами по телефону 8 (800) 500-46-24 или напишите на info@mos-apteki.ru.');
       if (location.protocol === 'file:') throw new Error('Для отправки заявки откройте страницу через локальный сервер: npm start. Также можно связаться с нами по телефону или e-mail.');
-      const payload = { company, contact, message, type: data.get('type'), format: data.get('format'), consent: true };
+      const payload = { name: personName, company, phone, email, message, type: data.get('type'), format: data.get('format'), consent: true };
       if (file) payload.attachment = { name: file.name, type: file.type, data: await fileToBase64(file) };
       const response = await fetch('/api/proposals', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(30000) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.id) throw new Error(result.error || 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на info@mos-apteki.ru.');
-      form.reset(); setProposalType('supply'); $('[name="format"]').value = $('.ad-tab.active').dataset.format; updateAttachment();
+      form.reset(); $('[name="format"]').value = $('.ad-tab.active').dataset.format; updateAttachment();
       showStatus(`Спасибо! Ваше предложение принято. Номер заявки: ${result.id}.`);
     } catch (error) { showStatus(error.name === 'TimeoutError' ? 'Сервер не ответил. Попробуйте ещё раз или свяжитесь с нами по телефону.' : error.message, true); }
     finally { submit.disabled = false; submit.removeAttribute('aria-busy'); }
