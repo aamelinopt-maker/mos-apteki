@@ -2,6 +2,7 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  if (document.querySelector("#pharmacy-map")) {
   const pharmacies = window.PHARMACIES || [];
   const region = $('#region');
   const search = $('#pharmacy-search');
@@ -78,6 +79,8 @@
     document.dispatchEvent(new CustomEvent('pharmacy-view-change'));
   }));
   renderPharmacies();
+
+  }
 
   const adFormats = {
     lightbox: 'Подсвеченное размещение в торговом зале. Подберём аптеки и период размещения под вашу задачу.',

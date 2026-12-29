@@ -653,3 +653,17 @@ body { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion:reduce) {
  .faq details, .faq summary, .faq .faq-toggle { transition:none; }
 }
+
+/* Original live homepage map, displayed across the full viewport width. */
+.pharmacies.pharmacies--original { height:auto; padding-block:var(--section-space) 0; }
+.pharmacies--original .section-heading { margin-bottom:var(--group-gap); }
+.pharmacies--original #pharmacies-title { font-size:calc(26 * var(--unit)); line-height:1.2; }
+.original-home-map { position:relative; width:100%; height:500px; background:var(--soft); }
+.original-home-map > .offline-map-host, .original-home-map > .offline-map-fallback { position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; }
+.original-home-map > .offline-map-fallback { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:1.5rem; color:var(--muted); text-align:center; font-size:var(--type-caption); line-height:1.5; background:var(--soft); }
+.original-home-map > [hidden] { display:none; }
+@media (max-width:767px) {
+ .pharmacies.pharmacies--original { padding-top:2.25rem; }
+ .pharmacies--original .section-heading { margin-bottom:1.5rem; }
+ .pharmacies--original #pharmacies-title { font-size:1.6875rem; }
+}

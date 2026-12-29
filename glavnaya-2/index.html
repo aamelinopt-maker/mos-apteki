@@ -11,14 +11,14 @@
 <link as="font" crossorigin="" href="assets/roboto-400.ttf" rel="preload" type="font/ttf"/>
 <link as="font" crossorigin="" href="assets/roboto-700.ttf" rel="preload" type="font/ttf"/>
 <link as="image" fetchpriority="high" href="assets/hero.webp" rel="preload"/>
-<link href="styles.css" rel="stylesheet"/>
-<link href="map.css" rel="stylesheet"/>
-<script defer="" src="assets/map-config.js"></script>
-<script defer="" src="assets/pharmacies.js"></script>
-<script defer="" src="map.js"></script>
-<script defer="" src="app.js"></script>
-<script defer="" src="motion.js"></script>
-<link href="mobile-navigation.css" rel="stylesheet"/><script defer="" src="mobile-navigation.js"></script></head>
+<link href="styles.css?v=bf2a0d5f5a5c" rel="stylesheet"/>
+<link href="map.css?v=ca4cc7175886" rel="stylesheet"/>
+<script defer="" src="assets/map-config.js?v=5fc06d617b5e"></script>
+<script defer="" src="assets/pharmacies.js?v=341971daad46"></script>
+<script defer="" src="map.js?v=61fbe2df0e25"></script>
+<script defer="" src="app.js?v=afc47c7f1730"></script>
+<script defer="" src="motion.js?v=295a0008d807"></script>
+<link href="mobile-navigation.css?v=fd54c8f622fa" rel="stylesheet"/><script defer="" src="mobile-navigation.js?v=eff9b585cbd4"></script><script data-home-map="" defer="" src="assets/original-home-map-data.js?v=698fbc3e49fc"></script><script data-home-map="" defer="" src="original-home-map.js?v=ddf403a9b1d1"></script></head>
 <body>
 <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow-up" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
@@ -38,7 +38,6 @@
 <header class="header">
 <div class="container header-inner"><div class="mobile-header-brand">
 <a aria-label="Московские аптеки — в начало страницы" class="mobile-header-brand__logo" href="#main"><img alt="Московские аптеки" height="43" src="assets/logo.svg" width="149"/></a>
-
 <a aria-label="Позвонить: 8 (800) 500-46-24" class="mobile-header-brand__phone" href="tel:88005004624"><span>8 (800)</span><span>500-46-24</span></a>
 </div>
 <a aria-label="Московские аптеки — главная" class="brand" href="#"><img alt="Московские аптеки" height="43" src="assets/logo.svg" width="149"/></a>
@@ -127,33 +126,7 @@
 </figure>
 </div>
 </section>
-<section aria-labelledby="care-title" class="care-banner"><div class="container care-banner-inner"><h2 id="care-title">С заботой о вашем здоровье</h2></div></section><section aria-labelledby="pharmacies-title" class="pharmacies section-line" id="pharmacies">
-<div class="container">
-<div class="section-heading">
-<h2 id="pharmacies-title">Все аптеки сети — на одной карте</h2>
-</div>
-<div class="map-toolbar">
-<p aria-live="polite" id="pharmacy-count">25 адресов, опубликованных на сайте</p>
-<div class="map-controls">
-<label class="region-select"><span class="sr-only">Регион</span><select id="region"><option value="all">Все регионы</option><option value="chechnya">Чечня</option><option value="ingushetia">Ингушетия</option><option value="kbr">Кабардино-Балкария</option><option value="dagestan">Дагестан</option><option value="ossetia">Северная Осетия — Алания</option></select><svg aria-hidden="true" class="icon"><use href="#chevron"></use></svg></label>
-<label class="map-search"><svg aria-hidden="true" class="icon"><use href="#search"></use></svg><span class="sr-only">Поиск аптеки по городу или адресу</span><input autocomplete="off" id="pharmacy-search" placeholder="Город, адрес" type="search"/></label>
-<div aria-label="Вид аптек" class="view-switch" role="group"><button aria-pressed="true" class="active" data-view="map" type="button">Карта</button><button aria-pressed="false" data-view="list" type="button">Список</button></div>
-</div>
-</div>
-<div aria-label="Интерактивная карта аптек Северного Кавказа" class="map-view" id="map-view">
-<div aria-label="Яндекс Карта аптек Московские аптеки" class="pharmacy-map" id="pharmacy-map" tabindex="0"></div>
-<div class="map-empty" hidden=""><strong>Аптеки не найдены</strong><p>Попробуйте другой город, адрес или регион.</p><button class="button" data-reset-search="" type="button">Сбросить поиск</button></div>
-</div>
-<div aria-label="Список аптек" class="list-view" hidden="" id="list-view"></div>
-<div class="map-bottom">
-<article aria-label="Выбранная аптека" aria-live="polite" class="pharmacy-card" id="selected-pharmacy">
-<svg aria-hidden="true" class="icon card-pin"><use href="#pin"></use></svg>
-<div class="pharmacy-card-content"><h3 id="selected-city">Грозный</h3><p id="selected-address">пр-т Эсамбаева, 12/64</p><a class="pharmacy-phone" href="tel:+78005004671" id="selected-phone">8 (800) 500-46-71</a><div class="pharmacy-actions"><a class="button" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~Грозный%2C%20пр-т%20Эсамбаева%2012%2F64&amp;rtt=auto" id="selected-route" rel="noopener noreferrer" target="_blank">Маршрут <svg aria-hidden="true" class="icon"><use href="#arrow-up"></use></svg></a><a class="button button-outline" href="tel:+78005004671" id="selected-call"><svg aria-hidden="true" class="icon"><use href="#phone"></use></svg>Позвонить</a></div></div>
-</article>
-<div class="region-counts"><div><p><span>Чечня</span><b>9</b></p><p><span>Ингушетия</span><b>7</b></p><p><span>Кабардино-Балкария</span><b>6</b></p></div><div><p><span>Дагестан</span><b>2</b></p><p><span>Северная Осетия — Алания</span><b>1</b></p></div></div>
-</div>
-</div>
-</section>
+<section aria-labelledby="care-title" class="care-banner"><div class="container care-banner-inner"><h2 id="care-title">С заботой о вашем здоровье</h2></div></section><section aria-labelledby="pharmacies-title" class="pharmacies pharmacies--original section-line" id="pharmacies"><div class="container"><div class="section-heading"><h2 id="pharmacies-title">Наши аптеки на карте Северо-Кавказского федерального округа</h2></div></div><div aria-label="Карта аптек Московские аптеки в Северо-Кавказском федеральном округе" class="original-home-map" id="map"></div></section>
 <section aria-labelledby="cooperation-title" class="cooperation">
 <div class="container">
 <div class="section-heading">
@@ -162,10 +135,10 @@
 <ol class="steps"><li><span>01</span><div><h3>Предложение</h3><p>Расскажите о продукции<br/>или рекламной задаче.</p></div></li><li><span>02</span><div><h3>Обсуждение</h3><p>Уточним географию, документы<br/>и условия.</p></div></li><li><span>03</span><div><h3>Согласование</h3><p>Закрепим договорённости<br/>перед началом работы.</p></div></li></ol>
 <div class="cooperation-note"><svg aria-hidden="true" class="icon"><use href="#document"></use></svg><p>Для первого обращения: описание задачи, каталог или КП и контакт для связи.</p><p>Оплата, возвраты, логистика и бюджет<br/>согласуются индивидуально.</p></div>
 <div class="faq"><h2>Ответы до первого звонка</h2>
-<details><summary><span><strong>Можно обратиться небольшой компанией?</strong><small>Да, рассмотрим предложение и обсудим подходящий формат.</small></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Пришлите краткое описание компании и продукции или рекламной задачи. Обсудим подходящие аптеки, объём поставок или формат размещения с учётом ваших возможностей.</p></details>
-<details><summary><span><strong>Какие документы потребуются?</strong><small>Перечень зависит от категории товара. Уточним его при обсуждении.</small></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Для первого обращения достаточно каталога или коммерческого предложения и контакта для связи. Менеджер уточнит перечень документов для вашей категории товара и условий сотрудничества.</p></details>
-<details><summary><span><strong>Как согласуются оплата и возвраты?</strong><small>Индивидуально, с фиксацией условий в договоре.</small></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Порядок оплаты, сроки, логистику и условия возврата обсудим до начала работы. Все согласованные условия закрепим в договоре.</p></details>
-<details><summary><span><strong>От чего зависит стоимость рекламы?</strong><small>От формата, количества аптек и периода размещения.</small></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Стоимость рассчитывается под задачу: учитываются рекламный формат, выбранные аптеки, период размещения и изготовление материалов. Отправьте заявку, чтобы обсудить варианты.</p></details>
+<details><summary><span><strong>Можно обратиться небольшой компанией?</strong></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Да. Пришлите краткое описание компании и продукции или рекламной задачи. Обсудим подходящие аптеки, объём поставок или формат размещения с учётом ваших возможностей.</p></details>
+<details><summary><span><strong>Какие документы потребуются?</strong></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Для первого обращения достаточно каталога или коммерческого предложения и контакта для связи. Менеджер уточнит перечень документов для вашей категории товара и условий сотрудничества.</p></details>
+<details><summary><span><strong>Как согласуются оплата и возвраты?</strong></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Порядок оплаты, сроки, логистику и условия возврата обсудим до начала работы. Все согласованные условия закрепим в договоре.</p></details>
+<details><summary><span><strong>От чего зависит стоимость рекламы?</strong></span><span aria-hidden="true" class="faq-toggle"><svg aria-hidden="true" class="icon"><use href="#plus"></use></svg></span></summary><p>Стоимость рассчитывается под задачу: учитываются рекламный формат, выбранные аптеки, период размещения и изготовление материалов. Отправьте заявку, чтобы обсудить варианты.</p></details>
 </div>
 </div>
 </section>
