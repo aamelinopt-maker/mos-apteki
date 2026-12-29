@@ -8,17 +8,12 @@
 <meta content="Открыты к сотрудничесту с производителями и дистрибьюторами лекарств, БАДов, ИМН и аптечной косметики. У нас 25 аптек СКФО. ☎ 8 (800) 500-46-24." name="description"/>
 <title>Партнёрство — Московские аптеки</title>
 <link href="../site-shared/assets/crest.svg" rel="icon" type="image/svg+xml"/>
-
-
-
-<link href="../site-shared/styles.css?v=bf2a0d5f5a5c" rel="stylesheet"/>
-<link href="../site-shared/map.css?v=ca4cc7175886" rel="stylesheet"/>
-
-
-
-<script defer="" src="../site-shared/app.js?v=6ba63b464896"></script>
-<script defer="" src="../site-shared/motion.js?v=295a0008d807"></script>
-<link href="./assets/partner-layout.css?v=c01d219bb20b" rel="stylesheet"/><link href="../site-shared/pages.css?v=85dff2ffdb85" rel="stylesheet"/><link href="../site-shared/mobile-navigation.css?v=fd54c8f622fa" rel="stylesheet"/><script defer="" src="../site-shared/mobile-navigation.js?v=eff9b585cbd4"></script><script defer="" src="./assets/partner-map-data.js?v=98fec0c139e5"></script><script defer="" src="./assets/partner-map.js?v=9d491557607d"></script><script defer="" src="./assets/partner-page.js?v=77f738c66c92"></script><script defer="" src="../site-shared/pages.js?v=f71d48da9a46"></script></head>
+<link as="font" crossorigin="" href="../site-shared/assets/roboto-400.ttf" rel="preload" type="font/ttf"/>
+<link as="font" crossorigin="" href="../site-shared/assets/roboto-700.ttf" rel="preload" type="font/ttf"/>
+<link as="font" crossorigin="" href="../site-shared/assets/roboto-500.ttf" rel="preload" type="font/ttf"/><link as="font" crossorigin="" href="../site-shared/assets/roboto-600.ttf" rel="preload" type="font/ttf"/><link href="../site-shared/styles.css?v=b805387e571f" rel="stylesheet"/>
+<script defer="" src="../site-shared/app.js?v=1726c6ffa5d5"></script>
+<script defer="" src="../site-shared/motion.js?v=0bb14b0983f6"></script>
+<link href="./assets/partner-layout.css?v=beba90890609" rel="stylesheet"/><link href="../site-shared/pages.css?v=9fdc4fef9066" rel="stylesheet"/><link href="../site-shared/mobile-navigation.css?v=03da9060ddf2" rel="stylesheet"/><script defer="" src="../site-shared/mobile-navigation.js?v=970bab4e2839"></script><script defer="" src="./assets/partner-map-data.js?v=75180fd0be82"></script><script defer="" src="./assets/partner-map.js?v=2fbda361786b"></script><script defer="" src="./assets/partner-page.js?v=a8eee506be38"></script></head>
 <body class="site-page page-partnerstvo">
 <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow-up" viewbox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
@@ -37,10 +32,10 @@
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="header">
 <div class="container header-inner"><div class="mobile-header-brand">
-<a aria-label="Московские аптеки — главная" class="mobile-header-brand__logo" href="../glavnaya-2/index.html"><img alt="Московские аптеки" height="43" src="../site-shared/assets/logo.svg" width="149"/></a>
+<a aria-label="Московские аптеки — главная" class="mobile-header-brand__logo" href="../glavnaya-2/index.html"><img alt="Московские аптеки" decoding="async" height="43" src="../site-shared/assets/logo.svg" width="149"/></a>
 <a aria-label="Позвонить: 8 (800) 500-46-24" class="mobile-header-brand__phone" href="tel:88005004624"><span>8 (800)</span><span>500-46-24</span></a>
 </div>
-<a aria-label="Московские аптеки — главная" class="brand" href="../glavnaya-2/index.html"><img alt="Московские аптеки" height="43" src="../site-shared/assets/logo.svg" width="149"/></a>
+<a aria-label="Московские аптеки — главная" class="brand" href="../glavnaya-2/index.html"><img alt="Московские аптеки" decoding="async" height="43" src="../site-shared/assets/logo.svg" width="149"/></a>
 <nav aria-label="Главная навигация" class="main-nav" id="main-navigation">
 <details class="nav-company">
 <summary>Компания <svg aria-hidden="true" class="icon"><use href="#chevron"></use></svg></summary>
@@ -61,13 +56,11 @@
 <section aria-labelledby="hero-heading" class="hero">
 <div class="container">
 <div class="hero__inner">
-<!-- LEFT: текст -->
 <div class="hero__content">
 <h1 id="hero-heading">Сотрудничество с аптечной сетью в СКФО <br/><span>«Московские аптеки»</span></h1>
 <p class="hero__sub">
                     Открыты к сотрудничеству с производителями, дистрибьюторами и представительствами фармацевтических,
-                    косметических и смежных компаний.
-                </p>
+                    косметических и смежных компаний.</p>
 <div class="hero__benefits">
 <div class="hero__benefit">
 <div class="hero__benefit-icon">
@@ -119,9 +112,9 @@
 <div class="stat-item__label">действующих<br/>контрактов</div>
 </div>
 </div>
-</div>
+<button aria-controls="partner-proposal-dialog" aria-haspopup="dialog" class="button partner-mobile-proposal" type="button">Стать партнёром сети <svg aria-hidden="true" class="icon"><use href="#arrow-up"></use></svg></button></div>
 <aside aria-label="Форма заявки на сотрудничество" class="hero-form" id="quiz">
-<form action="/api/proposals" aria-label="Предложение о сотрудничестве" class="proposal-form" enctype="multipart/form-data" data-hosting="static" id="proposal-form" method="post"><h2 class="partner-top-form__title">Стать партнёром сети</h2>
+<form action="/api/proposals" aria-label="Предложение о сотрудничестве" class="proposal-form" data-hosting="static" enctype="multipart/form-data" id="proposal-form" method="post"><h2 class="partner-top-form__title">Стать партнёром сети</h2>
 <input name="type" type="hidden" value="general"/><input name="format" type="hidden" value="lightbox"/>
 <div id="proposal-fields">
 <div class="form-row">
@@ -146,15 +139,11 @@
 <div class="container">
 <div class="anchor-nav__inner">
 <a class="anchor-nav__link" href="#about">О компании</a>
-<!-- <a href="#why-us" class="anchor-nav__link">Почему мы</a> -->
 <a class="anchor-nav__link" href="#categories">Категории товаров</a>
-<!-- <a href="#process" class="anchor-nav__link">Этапы сотрудничества</a> -->
 <a class="anchor-nav__link" href="#regions">Сеть аптек</a>
 <a class="anchor-nav__link" href="#benefit">Выгода</a>
 <a class="anchor-nav__link" href="#adformats">Форматы рекламы</a>
-<!-- <a href="#cases" class="anchor-nav__link">Кейсы</a> -->
 <a class="anchor-nav__link" href="#reviews">Отзывы</a>
-<!-- <a href="#team" class="anchor-nav__link">Коллектив</a> -->
 <a class="anchor-nav__link" href="#faq">Частые вопросы</a>
 </div>
 </div>
@@ -267,7 +256,7 @@
 <div class="regions-card regions-card--ossetia">
 <div class="regions-card__head">
 <h3>Северная Осетия</h3>
-<img alt="" src="./assets/SevernayaOsetiya-b631c4901b.svg" width="42px"/>
+<img alt="" decoding="async" src="./assets/SevernayaOsetiya-b631c4901b.svg" width="42px"/>
 </div>
 <ul class="regions-card__list">
 <li>г. Владикавказ, ул. Барбашова, д. 60</li>
@@ -276,7 +265,7 @@
 <div class="regions-card regions-card--chechnya">
 <div class="regions-card__head">
 <h3>Чеченская Республика</h3>
-<img alt="" src="./assets/Chechnya-8efa261a9f.svg" width="42px"/>
+<img alt="" decoding="async" src="./assets/Chechnya-8efa261a9f.svg" width="42px"/>
 </div>
 <ul class="regions-card__list">
 <li>г. Грозный, б-р Эсамбаева, д. 12/64, кв. 3А</li>
@@ -293,7 +282,7 @@
 <div class="regions-card regions-card--ingushetia">
 <div class="regions-card__head">
 <h3>Республика Ингушетия</h3>
-<img alt="" src="./assets/Ingushetia-e3bdd1f71e.svg" width="42px"/>
+<img alt="" decoding="async" src="./assets/Ingushetia-e3bdd1f71e.svg" width="42px"/>
 </div>
 <ul class="regions-card__list">
 <li>г. Магас, ул. Чахкиева, д. 43</li>
@@ -308,7 +297,7 @@
 <div class="regions-card regions-card--kabardino">
 <div class="regions-card__head">
 <h3>Кабардино-Балкарская Республика</h3>
-<img alt="" src="./assets/KabardinoBalkaria-99e52fa738.svg" width="42px"/>
+<img alt="" decoding="async" src="./assets/KabardinoBalkaria-99e52fa738.svg" width="42px"/>
 </div>
 <ul class="regions-card__list">
 <li>г. Нальчик, ул. Московская, зд. 8/1</li>
@@ -322,7 +311,7 @@
 <div class="regions-card regions-card--dagestan">
 <div class="regions-card__head">
 <h3>Республика Дагестан</h3>
-<img alt="" src="./assets/Dagestan-a4530564ba.svg" width="42px"/>
+<img alt="" decoding="async" src="./assets/Dagestan-a4530564ba.svg" width="42px"/>
 </div>
 <ul class="regions-card__list">
 <li>г. Дербент, ул. 345 ДСД, д. 6м</li>
@@ -334,13 +323,11 @@
 </section>
 <div class="impact-revenue-wrap">
 <section class="impact-revenue container" id="benefit">
-<!-- Блок охвата -->
 <div class="impact-content">
 <div class="revenue-title">Грамотное расположение </div>
 <div class="revenue-amount">охват до 90%</div>
 <p>Размещаем рекламу только в горячих зонах. Это гарантирует контакт с более чем половиной посетителей аптеки.</p>
 <div class="zones">
-<!-- Карточка горячей зоны -->
 <div class="zone-card">
 <div class="zone-info">
 <div class="zone-percent">70–90%</div>
@@ -348,7 +335,6 @@
 </div>
 <div aria-label="Hot zone" class="zone-icon">🔥</div>
 </div>
-<!-- Карточка холодной зоны -->
 <div class="zone-card">
 <div class="zone-info">
 <div class="zone-percent">20–30%</div>
@@ -358,7 +344,6 @@
 </div>
 </div>
 </div>
-<!-- Блок выручки -->
 <div class="revenue-content">
 <div class="revenue-title">Среднемесячная выручка</div>
 <div class="revenue-amount">200 000 000 ₽</div>
@@ -398,10 +383,10 @@
 <h2 class="section-title text-center" id="adformats-heading">Форматы<span> рекламы</span></h2>
 </div>
 <div aria-label="Форматы рекламы" class="adformats-tabs__nav" role="tablist">
-<button aria-controls="format-lightboxes" aria-selected="true" class="adformats-tab-btn active" data-format="lightboxes" id="partner-tab-0" role="tab" tabindex="0" type="button"><img alt="" height="800" loading="lazy" src="./assets/lajtboks-c77aa654a1.jpg" width="800"/>Лайтбоксы</button>
-<button aria-controls="format-rollaps" aria-selected="false" class="adformats-tab-btn" data-format="rollaps" id="partner-tab-1" role="tab" tabindex="-1" type="button"><img alt="" height="800" loading="lazy" src="./assets/rollap-59a34d0815.jpg" width="800"/>Роллапы</button>
-<button aria-controls="format-posters" aria-selected="false" class="adformats-tab-btn" data-format="posters" id="partner-tab-2" role="tab" tabindex="-1" type="button"><img alt="" height="800" loading="lazy" src="./assets/plakat-c1b8ce9431.jpg" width="800"/>Плакаты</button>
-<button aria-controls="format-mockups" aria-selected="false" class="adformats-tab-btn" data-format="mockups" id="partner-tab-3" role="tab" tabindex="-1" type="button"><img alt="" height="800" loading="lazy" src="./assets/mulyazh-de2422cb04.jpg" width="800"/>Муляжи</button>
+<button aria-controls="format-lightboxes" aria-selected="true" class="adformats-tab-btn active" data-format="lightboxes" id="partner-tab-0" role="tab" tabindex="0" type="button"><img alt="" decoding="async" height="800" loading="lazy" src="./assets/lajtboks-c77aa654a1.jpg" width="800"/>Лайтбоксы</button>
+<button aria-controls="format-rollaps" aria-selected="false" class="adformats-tab-btn" data-format="rollaps" id="partner-tab-1" role="tab" tabindex="-1" type="button"><img alt="" decoding="async" height="800" loading="lazy" src="./assets/rollap-59a34d0815.jpg" width="800"/>Роллапы</button>
+<button aria-controls="format-posters" aria-selected="false" class="adformats-tab-btn" data-format="posters" id="partner-tab-2" role="tab" tabindex="-1" type="button"><img alt="" decoding="async" height="800" loading="lazy" src="./assets/plakat-c1b8ce9431.jpg" width="800"/>Плакаты</button>
+<button aria-controls="format-mockups" aria-selected="false" class="adformats-tab-btn" data-format="mockups" id="partner-tab-3" role="tab" tabindex="-1" type="button"><img alt="" decoding="async" height="800" loading="lazy" src="./assets/mulyazh-de2422cb04.jpg" width="800"/>Муляжи</button>
 </div><div class="format-details"><div aria-hidden="false" aria-labelledby="partner-tab-0" class="adformats-content active" id="format-lightboxes" role="tabpanel"><div><h3>Лайтбокс</h3><p><span class="format-initial">С</span>ветовая панель с внутренней подсветкой. Крепится на стену или подвешивается к потолку у входа, кассы или витрины.</p></div><div><h3>Подходит для</h3><p><span class="format-initial">С</span>езонного продвижения витаминов и парафармацевтики, знакомства с новой линейкой и укрепления узнаваемости бренда у входа и кассы.</p></div><div><h3>Преимущество формата</h3><p><span class="format-initial">П</span>одсветка сохраняет заметность рекламы весь день, даже среди множества товаров. Панель вписывается в оформление аптеки и подходит для длительного размещения.</p></div></div><div aria-hidden="true" aria-labelledby="partner-tab-1" class="adformats-content" id="format-rollaps" role="tabpanel"><div><h3>Роллап</h3><p><span class="format-initial">П</span>ереносной вертикальный стенд для зоны ожидания или профильной витрины. Вмещает свойства продукта, условия акции и визуал бренда.</p></div><div><h3>Подходит для</h3><p><span class="format-initial">П</span>резентации нового продукта, сезонного продвижения, анонса скидок и программ лояльности. Помогает обозначить присутствие бренда в выбранных аптеках.</p></div><div><h3>Преимущество формата</h3><p><span class="format-initial">С</span>тенд устанавливается без настенного крепежа. Его удобно переносить и менять рекламное полотно, последовательно запуская несколько акций за сезон.</p></div></div><div aria-hidden="true" aria-labelledby="partner-tab-2" class="adformats-content" id="format-posters" role="tabpanel"><div><h3>Плакат</h3><p><span class="format-initial">П</span>ечатная реклама на стойках, в витринах и у кассы. Работает самостоятельно или вместе с роллапом, лайтбоксом и выкладкой товара.</p></div><div><h3>Подходит для</h3><p><span class="format-initial">Р</span>ассказа о продукте рядом с его выкладкой, запуска акций по сети и напоминания о бренде при выборе покупки.</p></div><div><h3>Преимущество формата</h3><p><span class="format-initial">П</span>ростой монтаж и замена плакатов позволяют быстро обновлять рекламу по сети. Общий макет адаптируется к размерам разных мест размещения.</p></div></div><div aria-hidden="true" aria-labelledby="partner-tab-3" class="adformats-content" id="format-mockups" role="tabpanel"><div><h3>Муляж</h3><p><span class="format-initial">О</span>бъёмная копия упаковки товара в увеличенном масштабе. Знакомые форма и цвет привлекают внимание ещё до подхода к полке.</p></div><div><h3>Подходит для</h3><p><span class="format-initial">П</span>резентации новинки, знакомства с новым дизайном упаковки и выделения главного продукта линейки. Помогает привлечь внимание во время сезонного продвижения.</p></div><div><h3>Преимущество формата</h3><p><span class="format-initial">К</span>рупная объёмная форма выделяется среди обычных рекламных поверхностей. Покупатель запоминает внешний вид упаковки и легче узнаёт нужный товар в выкладке.</p></div></div></div>
 <p class="adformats-note">Стоимость зависит от формата, выбранных аптек и срока размещения. При долгосрочном договоре выгода — до 15%.</p>
 </div>
@@ -563,7 +548,7 @@
 <video aria-label="Видео о компании" controls="" playsinline="" preload="none"></video>
 <p class="company-video-error" hidden="" role="status">Не удалось загрузить видео. Проверьте подключение к интернету и откройте презентацию ещё раз.</p>
 </dialog></main>
-<footer class="footer"><div class="container footer-inner"><a aria-label="Московские аптеки — главная" class="brand" href="../glavnaya-2/index.html"><img alt="Московские аптеки" height="43" src="../site-shared/assets/logo-footer.svg" width="149"/></a><nav aria-label="Навигация в подвале"><a href="../partnerstvo-2/index.html">Партнёрам</a><a href="../contacts/index.html">Контакты</a><button data-privacy="" type="button">Политика конфиденциальности</button></nav><p>© 2026 Московские аптеки</p></div></footer>
+<footer class="footer"><div class="container footer-inner"><a aria-label="Московские аптеки — главная" class="brand" href="../glavnaya-2/index.html"><img alt="Московские аптеки" decoding="async" height="43" src="../site-shared/assets/logo-footer.svg" width="149"/></a><nav aria-label="Навигация в подвале"><a href="../partnerstvo-2/index.html">Партнёрам</a><a href="../contacts/index.html">Контакты</a><button data-privacy="" type="button">Политика конфиденциальности</button></nav><p>© 2026 Московские аптеки</p></div></footer>
 <dialog class="privacy-dialog" id="privacy-dialog"><button aria-label="Закрыть политику конфиденциальности" class="dialog-close" type="button"><svg aria-hidden="true" class="icon"><use href="#close"></use></svg></button><h2>Политика конфиденциальности</h2><p>Форма предназначена для обращений о поставках и размещении рекламы в сети «Московские аптеки».</p><p>При отправке вы даёте согласие на обработку имени, названия компании, телефона, e-mail, текста обращения и приложенного файла для рассмотрения предложения и обратной связи.</p><p>Уточнить порядок обработки данных или отозвать согласие можно по адресу <a href="mailto:info@mos-apteki.ru">info@mos-apteki.ru</a>.</p><p><a href="https://mos-apteki.ru/" rel="noopener noreferrer" target="_blank">Перейти на официальный сайт сети <span aria-hidden="true">↗</span></a></p></dialog>
 <nav aria-label="Быстрые действия" class="mobile-bottom-nav">
 <button aria-controls="mobile-sheet" aria-expanded="false" aria-haspopup="dialog" class="mobile-bottom-nav__item" data-mobile-panel="contacts" type="button">
